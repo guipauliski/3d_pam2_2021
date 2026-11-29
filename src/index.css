@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-tap-highlight-color: transparent; }
+body { font-size: 16px; line-height: 1.5; }
+/* Texto de lei e explicações: quebra linhas preservadas */
+.texto-pre { white-space: pre-wrap; word-break: break-word; }

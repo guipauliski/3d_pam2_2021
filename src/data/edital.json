@@ -1,0 +1,1327 @@
+{
+  "concurso": {
+    "nome": "Oficial de Justiça – TJSP",
+    "edital": "Edital de Abertura nº 01/2026",
+    "banca": "Fundação VUNESP",
+    "cargo": "Oficial de Justiça, ref. 7, grau A, Nível I – 40 h semanais",
+    "requisito": "Ensino superior completo em qualquer área (até a posse)",
+    "inscricoes": "28/10/2026 a 10/12/2026 (boleto até 11/12/2026) – taxa R$ 96,00",
+    "dataProva": "2027-03-14",
+    "periodoProva": "Domingo, período vespertino – objetiva + discursiva, 5 horas no total",
+    "gabarito": "Previsto para 17/03/2027",
+    "validade": "2 anos, prorrogável por igual período",
+    "circunscricao": "49ª CJ – Sede Itapeva (10ª RAJ – Sorocaba): Apiaí, Buri, Itaberá, Itapeva, Itaporanga e Itararé – cadastro de reserva; só 8 candidatos da Lista Geral têm a discursiva corrigida.",
+    "legislacaoVigenteAte": "14/10/2026",
+    "inicioCronograma": "2026-11-30",
+    "fimCronograma": "2027-03-13",
+    "minutosPorDia": 120
+  },
+  "blocos": [
+    {
+      "id": "I",
+      "nome": "Língua Portuguesa",
+      "questoes": 15,
+      "minimoAcertos": 8,
+      "eliminatorio": true
+    },
+    {
+      "id": "II",
+      "nome": "Conhecimentos Específicos",
+      "questoes": 40,
+      "minimoAcertos": 20,
+      "eliminatorio": true
+    },
+    {
+      "id": "III",
+      "nome": "Conhecimentos Gerais",
+      "questoes": 15,
+      "minimoAcertos": 0,
+      "eliminatorio": false
+    }
+  ],
+  "gruposSimulado": [
+    {
+      "id": "PT",
+      "nome": "Língua Portuguesa",
+      "bloco": "I",
+      "questoes": 15,
+      "materias": [
+        "portugues"
+      ]
+    },
+    {
+      "id": "ESP",
+      "nome": "Conhecimentos Específicos",
+      "bloco": "II",
+      "questoes": 40,
+      "materias": [
+        "penal",
+        "processo_penal",
+        "processo_civil",
+        "constitucional",
+        "administrativo",
+        "civil",
+        "leg_especial",
+        "nscgj"
+      ]
+    },
+    {
+      "id": "ATU",
+      "nome": "Atualidades + EPD",
+      "bloco": "III",
+      "questoes": 3,
+      "materias": [
+        "atualidades"
+      ]
+    },
+    {
+      "id": "MAT",
+      "nome": "Matemática + Raciocínio Lógico",
+      "bloco": "III",
+      "questoes": 7,
+      "materias": [
+        "matematica",
+        "raciocinio"
+      ]
+    },
+    {
+      "id": "INF",
+      "nome": "Informática",
+      "bloco": "III",
+      "questoes": 5,
+      "materias": [
+        "informatica"
+      ]
+    }
+  ],
+  "materias": [
+    {
+      "id": "portugues",
+      "bloco": "I",
+      "nome": "Língua Portuguesa",
+      "cor": "sky",
+      "pesoEstudo": 15
+    },
+    {
+      "id": "processo_civil",
+      "bloco": "II",
+      "nome": "Direito Processual Civil",
+      "cor": "violet",
+      "pesoEstudo": 10
+    },
+    {
+      "id": "processo_penal",
+      "bloco": "II",
+      "nome": "Direito Processual Penal",
+      "cor": "rose",
+      "pesoEstudo": 7
+    },
+    {
+      "id": "nscgj",
+      "bloco": "II",
+      "nome": "Normas da Corregedoria (NSCGJ)",
+      "cor": "amber",
+      "pesoEstudo": 7
+    },
+    {
+      "id": "penal",
+      "bloco": "II",
+      "nome": "Direito Penal",
+      "cor": "red",
+      "pesoEstudo": 5
+    },
+    {
+      "id": "civil",
+      "bloco": "II",
+      "nome": "Direito Civil",
+      "cor": "emerald",
+      "pesoEstudo": 4
+    },
+    {
+      "id": "constitucional",
+      "bloco": "II",
+      "nome": "Direito Constitucional",
+      "cor": "blue",
+      "pesoEstudo": 4
+    },
+    {
+      "id": "administrativo",
+      "bloco": "II",
+      "nome": "Direito Administrativo",
+      "cor": "teal",
+      "pesoEstudo": 2
+    },
+    {
+      "id": "leg_especial",
+      "bloco": "II",
+      "nome": "Legislação Especial",
+      "cor": "orange",
+      "pesoEstudo": 2
+    },
+    {
+      "id": "atualidades",
+      "bloco": "III",
+      "nome": "Atualidades + Estatuto da Pessoa com Deficiência",
+      "cor": "lime",
+      "pesoEstudo": 3
+    },
+    {
+      "id": "matematica",
+      "bloco": "III",
+      "nome": "Matemática",
+      "cor": "cyan",
+      "pesoEstudo": 3
+    },
+    {
+      "id": "raciocinio",
+      "bloco": "III",
+      "nome": "Raciocínio Lógico",
+      "cor": "indigo",
+      "pesoEstudo": 4
+    },
+    {
+      "id": "informatica",
+      "bloco": "III",
+      "nome": "Informática",
+      "cor": "fuchsia",
+      "pesoEstudo": 5
+    }
+  ],
+  "leis": [
+    {
+      "id": "cp",
+      "materia": "penal",
+      "nome": "Código Penal (Decreto-Lei 2.848/1940)",
+      "sigla": "CP",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+      }
+    },
+    {
+      "id": "cpp",
+      "materia": "processo_penal",
+      "nome": "Código de Processo Penal (Decreto-Lei 3.689/1941)",
+      "sigla": "CPP",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm"
+      }
+    },
+    {
+      "id": "l9099p",
+      "materia": "processo_penal",
+      "nome": "Lei 9.099/1995 – Juizados Especiais (parte criminal)",
+      "sigla": "Lei 9.099 (crim.)",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm"
+      }
+    },
+    {
+      "id": "cpc",
+      "materia": "processo_civil",
+      "nome": "Código de Processo Civil (Lei 13.105/2015)",
+      "sigla": "CPC",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
+      }
+    },
+    {
+      "id": "l9099c",
+      "materia": "processo_civil",
+      "nome": "Lei 9.099/1995 – Juizados Especiais (parte cível)",
+      "sigla": "Lei 9.099 (cív.)",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm"
+      }
+    },
+    {
+      "id": "cf",
+      "materia": "constitucional",
+      "nome": "Constituição Federal de 1988",
+      "sigla": "CF",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+      }
+    },
+    {
+      "id": "l10261",
+      "materia": "administrativo",
+      "nome": "Lei Estadual 10.261/1968 – Estatuto dos Funcionários Públicos Civis de SP",
+      "sigla": "EFP-SP",
+      "fonte": {
+        "nome": "ALESP",
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1968/lei-10261-28.10.1968.html"
+      }
+    },
+    {
+      "id": "l8429",
+      "materia": "administrativo",
+      "nome": "Lei 8.429/1992 – Improbidade Administrativa",
+      "sigla": "LIA",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
+      }
+    },
+    {
+      "id": "cc",
+      "materia": "civil",
+      "nome": "Código Civil (Lei 10.406/2002)",
+      "sigla": "CC",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+      }
+    },
+    {
+      "id": "lindb",
+      "materia": "civil",
+      "nome": "LINDB (Decreto-Lei 4.657/1942)",
+      "sigla": "LINDB",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm"
+      }
+    },
+    {
+      "id": "lef",
+      "materia": "leg_especial",
+      "nome": "Lei 6.830/1980 – Execução Fiscal",
+      "sigla": "LEF",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l6830.htm"
+      }
+    },
+    {
+      "id": "cnj354",
+      "materia": "leg_especial",
+      "nome": "Resolução CNJ 354/2020",
+      "sigla": "Res. CNJ 354",
+      "fonte": {
+        "nome": "CNJ",
+        "url": "https://atos.cnj.jus.br/atos/detalhar/3579"
+      }
+    },
+    {
+      "id": "l11608",
+      "materia": "leg_especial",
+      "nome": "Lei Estadual 11.608/2003 – Taxa Judiciária",
+      "sigla": "Lei 11.608",
+      "fonte": {
+        "nome": "ALESP",
+        "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2003/lei-11608-29.12.2003.html"
+      }
+    },
+    {
+      "id": "nscgj",
+      "materia": "nscgj",
+      "nome": "Normas de Serviço da Corregedoria Geral da Justiça – Tomo I (Normas Judiciais)",
+      "sigla": "NSCGJ",
+      "fonte": {
+        "nome": "TJSP – Corregedoria",
+        "url": "https://www.tjsp.jus.br/Corregedoria/Comunicados/NormasJudiciais"
+      }
+    },
+    {
+      "id": "epd",
+      "materia": "atualidades",
+      "nome": "Lei 13.146/2015 – Estatuto da Pessoa com Deficiência",
+      "sigla": "EPD",
+      "fonte": {
+        "nome": "Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm"
+      }
+    }
+  ],
+  "topicos": [
+    {
+      "id": "pt-01",
+      "materia": "portugues",
+      "nome": "Análise, compreensão e interpretação de textos verbais, não verbais, literários e não literários"
+    },
+    {
+      "id": "pt-02",
+      "materia": "portugues",
+      "nome": "Informações literais e inferências"
+    },
+    {
+      "id": "pt-03",
+      "materia": "portugues",
+      "nome": "Ponto de vista do autor"
+    },
+    {
+      "id": "pt-04",
+      "materia": "portugues",
+      "nome": "Estruturação do texto: relações entre ideias; coesão"
+    },
+    {
+      "id": "pt-05",
+      "materia": "portugues",
+      "nome": "Significação contextual de palavras e expressões"
+    },
+    {
+      "id": "pt-06",
+      "materia": "portugues",
+      "nome": "Sinônimos e antônimos"
+    },
+    {
+      "id": "pt-07",
+      "materia": "portugues",
+      "nome": "Sentido próprio e figurado"
+    },
+    {
+      "id": "pt-08",
+      "materia": "portugues",
+      "nome": "Classes de palavras: emprego e sentido"
+    },
+    {
+      "id": "pt-09",
+      "materia": "portugues",
+      "nome": "Concordância verbal e nominal"
+    },
+    {
+      "id": "pt-10",
+      "materia": "portugues",
+      "nome": "Regência verbal e nominal"
+    },
+    {
+      "id": "pt-11",
+      "materia": "portugues",
+      "nome": "Colocação pronominal"
+    },
+    {
+      "id": "pt-12",
+      "materia": "portugues",
+      "nome": "Crase"
+    },
+    {
+      "id": "pt-13",
+      "materia": "portugues",
+      "nome": "Pontuação"
+    },
+    {
+      "id": "cp-01",
+      "materia": "penal",
+      "nome": "Aplicação da lei penal",
+      "lei": "cp",
+      "arts": [
+        "1-12"
+      ]
+    },
+    {
+      "id": "cp-02",
+      "materia": "penal",
+      "nome": "Ação penal, extinção da punibilidade e prescrição",
+      "lei": "cp",
+      "arts": [
+        "100-106",
+        "107-120"
+      ]
+    },
+    {
+      "id": "cp-04",
+      "materia": "penal",
+      "nome": "Homicídio, lesão corporal, violação de domicílio e de segredo profissional",
+      "lei": "cp",
+      "arts": [
+        "121",
+        "129",
+        "150",
+        "154"
+      ]
+    },
+    {
+      "id": "cp-05",
+      "materia": "penal",
+      "nome": "Falsidades (papéis públicos, documental, falsa identidade) e fraudes em certames",
+      "lei": "cp",
+      "arts": [
+        "293-305",
+        "307",
+        "308",
+        "311-A"
+      ]
+    },
+    {
+      "id": "cp-07",
+      "materia": "penal",
+      "nome": "Crimes funcionais I: peculato, concussão, corrupção passiva",
+      "lei": "cp",
+      "arts": [
+        "312",
+        "313",
+        "313-A",
+        "313-B",
+        "314-317"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cp-08",
+      "materia": "penal",
+      "nome": "Crimes funcionais II: prevaricação a conceito de funcionário público",
+      "lei": "cp",
+      "arts": [
+        "319",
+        "319-A",
+        "320-327"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cp-09",
+      "materia": "penal",
+      "nome": "Crimes do particular contra a Administração: resistência, desobediência, desacato, corrupção ativa",
+      "lei": "cp",
+      "arts": [
+        "328-333"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cp-10",
+      "materia": "penal",
+      "nome": "Inutilização de edital e subtração de documento; crimes contra a Administração da Justiça",
+      "lei": "cp",
+      "arts": [
+        "336",
+        "337",
+        "339-347",
+        "357",
+        "359"
+      ]
+    },
+    {
+      "id": "cpp-01",
+      "materia": "processo_penal",
+      "nome": "Ação penal",
+      "lei": "cpp",
+      "arts": [
+        "24-42"
+      ]
+    },
+    {
+      "id": "cpp-02",
+      "materia": "processo_penal",
+      "nome": "Extinção da punibilidade, ação civil, competência, impedimentos e sequestro",
+      "lei": "cpp",
+      "arts": [
+        "61-74",
+        "112",
+        "125-131"
+      ]
+    },
+    {
+      "id": "cpp-04",
+      "materia": "processo_penal",
+      "nome": "Prova: ônus, interrogatório e testemunhas",
+      "lei": "cpp",
+      "arts": [
+        "156",
+        "185",
+        "202-204",
+        "218-225"
+      ]
+    },
+    {
+      "id": "cpp-05",
+      "materia": "processo_penal",
+      "nome": "Busca e apreensão",
+      "lei": "cpp",
+      "arts": [
+        "240-250"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpp-06",
+      "materia": "processo_penal",
+      "nome": "Auxiliares da justiça e prisão: disposições gerais",
+      "lei": "cpp",
+      "arts": [
+        "274",
+        "283-289",
+        "289-A",
+        "290-292"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpp-07",
+      "materia": "processo_penal",
+      "nome": "Prisão: cumprimento e flagrante",
+      "lei": "cpp",
+      "arts": [
+        "293-303"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpp-08",
+      "materia": "processo_penal",
+      "nome": "Citações e intimações",
+      "lei": "cpp",
+      "arts": [
+        "351-363",
+        "370-372"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpp-09",
+      "materia": "processo_penal",
+      "nome": "Resposta à acusação, pronúncia e jurados",
+      "lei": "cpp",
+      "arts": [
+        "396",
+        "396-A",
+        "406",
+        "436-446",
+        "485-487"
+      ]
+    },
+    {
+      "id": "cpp-10",
+      "materia": "processo_penal",
+      "nome": "Crimes de responsabilidade, nulidades, apelação, habeas corpus e prazos",
+      "lei": "cpp",
+      "arts": [
+        "513-518",
+        "563-570",
+        "593",
+        "647-654",
+        "762",
+        "763",
+        "792",
+        "798",
+        "798-A"
+      ]
+    },
+    {
+      "id": "jecrim",
+      "materia": "processo_penal",
+      "nome": "Juizado Especial Criminal: disposições, competência, citação e intimação",
+      "lei": "l9099p",
+      "arts": [
+        "1",
+        "2",
+        "60-62",
+        "66-68"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-01",
+      "materia": "processo_civil",
+      "nome": "Normas fundamentais do processo civil",
+      "lei": "cpc",
+      "arts": [
+        "1-11"
+      ]
+    },
+    {
+      "id": "cpc-02",
+      "materia": "processo_civil",
+      "nome": "Aplicação das normas, jurisdição, ação, cooperação internacional e competência",
+      "lei": "cpc",
+      "arts": [
+        "13-18",
+        "21-27",
+        "36",
+        "42-53"
+      ]
+    },
+    {
+      "id": "cpc-04",
+      "materia": "processo_civil",
+      "nome": "Incompetência e capacidade processual",
+      "lei": "cpc",
+      "arts": [
+        "64-66",
+        "70-76"
+      ]
+    },
+    {
+      "id": "cpc-05",
+      "materia": "processo_civil",
+      "nome": "Deveres das partes, litigância de má-fé, despesas e honorários",
+      "lei": "cpc",
+      "arts": [
+        "77-85"
+      ]
+    },
+    {
+      "id": "cpc-06",
+      "materia": "processo_civil",
+      "nome": "Gratuidade da justiça, sucessão das partes e intervenção de terceiros",
+      "lei": "cpc",
+      "arts": [
+        "98-102",
+        "110",
+        "111",
+        "125-135"
+      ]
+    },
+    {
+      "id": "cpc-08",
+      "materia": "processo_civil",
+      "nome": "Poderes do juiz e auxiliares da justiça: escrivão, OFICIAL DE JUSTIÇA, depositário",
+      "lei": "cpc",
+      "arts": [
+        "139-143",
+        "149-155",
+        "159-161"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-09",
+      "materia": "processo_civil",
+      "nome": "MP, Advocacia Pública, Defensoria e forma dos atos processuais",
+      "lei": "cpc",
+      "arts": [
+        "176-199"
+      ]
+    },
+    {
+      "id": "cpc-10",
+      "materia": "processo_civil",
+      "nome": "Pronunciamentos do juiz, atos do escrivão, tempo e lugar dos atos",
+      "lei": "cpc",
+      "arts": [
+        "203-217"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-11",
+      "materia": "processo_civil",
+      "nome": "Prazos processuais",
+      "lei": "cpc",
+      "arts": [
+        "218-235"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-12",
+      "materia": "processo_civil",
+      "nome": "Comunicação dos atos e citação: regras gerais",
+      "lei": "cpc",
+      "arts": [
+        "236-248"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-13",
+      "materia": "processo_civil",
+      "nome": "Citação por oficial de justiça, com hora certa e por edital",
+      "lei": "cpc",
+      "arts": [
+        "249-259"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-14",
+      "materia": "processo_civil",
+      "nome": "Intimações",
+      "lei": "cpc",
+      "arts": [
+        "269-275"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-15",
+      "materia": "processo_civil",
+      "nome": "Prova testemunhal, coisa julgada e recursos",
+      "lei": "cpc",
+      "arts": [
+        "447-449",
+        "453",
+        "454",
+        "502",
+        "994",
+        "1001",
+        "1003",
+        "1009",
+        "1010",
+        "1015",
+        "1022"
+      ]
+    },
+    {
+      "id": "cpc-16",
+      "materia": "processo_civil",
+      "nome": "Cumprimento de sentença: alimentos, Fazenda Pública, fazer/não fazer e entrega de coisa",
+      "lei": "cpc",
+      "arts": [
+        "528",
+        "535",
+        "536",
+        "538"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-17",
+      "materia": "processo_civil",
+      "nome": "Procedimentos especiais (possessórias, inventário, família, interdição)",
+      "lei": "cpc",
+      "arts": [
+        "554",
+        "560-563",
+        "626",
+        "695",
+        "751"
+      ]
+    },
+    {
+      "id": "cpc-18",
+      "materia": "processo_civil",
+      "nome": "Execução: disposições gerais e entrega de coisa",
+      "lei": "cpc",
+      "arts": [
+        "782",
+        "795",
+        "806",
+        "807"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-19",
+      "materia": "processo_civil",
+      "nome": "Execução por quantia: citação, arresto e penhora (parte 1)",
+      "lei": "cpc",
+      "arts": [
+        "827-836"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-20",
+      "materia": "processo_civil",
+      "nome": "Penhora (parte 2): auto, depósito, intimação, lugar e arrombamento",
+      "lei": "cpc",
+      "arts": [
+        "837-846"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cpc-21",
+      "materia": "processo_civil",
+      "nome": "Avaliação",
+      "lei": "cpc",
+      "arts": [
+        "870-875"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "jec",
+      "materia": "processo_civil",
+      "nome": "Juizado Especial Cível: partes, citação e intimação",
+      "lei": "l9099c",
+      "arts": [
+        "8",
+        "9",
+        "18",
+        "19"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cf-01",
+      "materia": "constitucional",
+      "nome": "Princípios fundamentais",
+      "lei": "cf",
+      "arts": [
+        "1-4"
+      ]
+    },
+    {
+      "id": "cf-02",
+      "materia": "constitucional",
+      "nome": "Direitos e deveres individuais e coletivos (art. 5º)",
+      "lei": "cf",
+      "arts": [
+        "5"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cf-03",
+      "materia": "constitucional",
+      "nome": "Direitos sociais, nacionalidade e direitos políticos",
+      "lei": "cf",
+      "arts": [
+        "6-16"
+      ]
+    },
+    {
+      "id": "cf-04",
+      "materia": "constitucional",
+      "nome": "Organização do Estado, Administração Pública e servidores",
+      "lei": "cf",
+      "arts": [
+        "18",
+        "37",
+        "38",
+        "39-41"
+      ]
+    },
+    {
+      "id": "cf-06",
+      "materia": "constitucional",
+      "nome": "Poder Judiciário, Justiça Estadual, MP e Defensoria",
+      "lei": "cf",
+      "arts": [
+        "92-99",
+        "125",
+        "127",
+        "134"
+      ]
+    },
+    {
+      "id": "adm-01",
+      "materia": "administrativo",
+      "nome": "Estatuto SP (Lei 10.261/1968) – disposições iniciais, provimento, posse, exercício e vantagens",
+      "lei": "l10261",
+      "arts": [
+        "1",
+        "3",
+        "4",
+        "11",
+        "13",
+        "14",
+        "46",
+        "47",
+        "57",
+        "78",
+        "110",
+        "120",
+        "127",
+        "176"
+      ]
+    },
+    {
+      "id": "adm-03",
+      "materia": "administrativo",
+      "nome": "Estatuto SP – deveres, proibições e penalidades",
+      "lei": "l10261",
+      "arts": [
+        "241-243",
+        "251"
+      ]
+    },
+    {
+      "id": "adm-04",
+      "materia": "administrativo",
+      "nome": "Improbidade: enriquecimento ilícito e declaração de bens",
+      "lei": "l8429",
+      "arts": [
+        "9",
+        "13"
+      ]
+    },
+    {
+      "id": "cc-01",
+      "materia": "civil",
+      "nome": "Pessoa natural: personalidade, capacidade, direitos da personalidade e ausência",
+      "lei": "cc",
+      "arts": [
+        "1-25"
+      ]
+    },
+    {
+      "id": "cc-02",
+      "materia": "civil",
+      "nome": "Pessoas jurídicas e bens",
+      "lei": "cc",
+      "arts": [
+        "40-45",
+        "49",
+        "50",
+        "53",
+        "62",
+        "79-103"
+      ]
+    },
+    {
+      "id": "cc-03",
+      "materia": "civil",
+      "nome": "Domicílio",
+      "lei": "cc",
+      "arts": [
+        "70-78"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "cc-05",
+      "materia": "civil",
+      "nome": "Representação e defeitos do negócio jurídico",
+      "lei": "cc",
+      "arts": [
+        "115-120",
+        "138-159"
+      ]
+    },
+    {
+      "id": "cc-06",
+      "materia": "civil",
+      "nome": "Invalidade do negócio jurídico, atos ilícitos, prescrição e prova",
+      "lei": "cc",
+      "arts": [
+        "166-184",
+        "185-201",
+        "212-215"
+      ]
+    },
+    {
+      "id": "cc-08",
+      "materia": "civil",
+      "nome": "Mandato, prepostos, tutela, curatela e herança",
+      "lei": "cc",
+      "arts": [
+        "653-666",
+        "1169-1173",
+        "1728",
+        "1767",
+        "1775-1778",
+        "1997"
+      ]
+    },
+    {
+      "id": "cc-09",
+      "materia": "civil",
+      "nome": "Posse e penhor",
+      "lei": "cc",
+      "arts": [
+        "1196-1203",
+        "1431",
+        "1432",
+        "1442",
+        "1444-1447",
+        "1451",
+        "1461",
+        "1467-1472"
+      ]
+    },
+    {
+      "id": "cc-11",
+      "materia": "civil",
+      "nome": "LINDB",
+      "lei": "lindb",
+      "arts": [
+        "1-30"
+      ]
+    },
+    {
+      "id": "le-01",
+      "materia": "leg_especial",
+      "nome": "Execução Fiscal (Lei 6.830/1980)",
+      "lei": "lef",
+      "arts": [
+        "1",
+        "2",
+        "7",
+        "8",
+        "11",
+        "37"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "le-02",
+      "materia": "leg_especial",
+      "nome": "Resolução CNJ 354/2020 – cumprimento digital de atos",
+      "lei": "cnj354",
+      "arts": [
+        "1",
+        "8-10"
+      ]
+    },
+    {
+      "id": "le-03",
+      "materia": "leg_especial",
+      "nome": "Taxa judiciária (Lei Estadual 11.608/2003 – lei inteira)",
+      "lei": "l11608",
+      "arts": [
+        "Lei inteira"
+      ]
+    },
+    {
+      "id": "ns-01",
+      "materia": "nscgj",
+      "nome": "NSCGJ Tomo I – Caps. I, III e IV (dispositivos esparsos)",
+      "lei": "nscgj",
+      "arts": [
+        "1-4",
+        "33",
+        "47",
+        "49",
+        "105-110",
+        "196, inciso XX",
+        "282, § 1º",
+        "310",
+        "315",
+        "410",
+        "436",
+        "436-A",
+        "439",
+        "440",
+        "440-A"
+      ]
+    },
+    {
+      "id": "ns-cap7-1",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 1/8 (arts. 994 a 1.005)",
+      "lei": "nscgj",
+      "arts": [
+        "994-1005"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-2",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 2/8 (arts. 1.006 a 1.017)",
+      "lei": "nscgj",
+      "arts": [
+        "1006-1017"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-3",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 3/8 (arts. 1.018 a 1.029)",
+      "lei": "nscgj",
+      "arts": [
+        "1018-1029"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-4",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 4/8 (arts. 1.030 a 1.041)",
+      "lei": "nscgj",
+      "arts": [
+        "1030-1041"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-5",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 5/8 (arts. 1.042 a 1.053)",
+      "lei": "nscgj",
+      "arts": [
+        "1042-1053"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-6",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 6/8 (arts. 1.054 a 1.065)",
+      "lei": "nscgj",
+      "arts": [
+        "1054-1065"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-7",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 7/8 (arts. 1.066 a 1.077)",
+      "lei": "nscgj",
+      "arts": [
+        "1066-1077"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-cap7-8",
+      "materia": "nscgj",
+      "nome": "NSCGJ Cap. VII – Oficiais de Justiça, parte 8/8 (arts. 1.078 a 1.091-A)",
+      "lei": "nscgj",
+      "arts": [
+        "1078-1091",
+        "1091-A"
+      ],
+      "prioridade": true
+    },
+    {
+      "id": "ns-09",
+      "materia": "nscgj",
+      "nome": "NSCGJ Tomo I – Caps. X e XI (arts. 1.137 a 1.139; 1.245; 1.247)",
+      "lei": "nscgj",
+      "arts": [
+        "1137-1139",
+        "1245",
+        "1247"
+      ]
+    },
+    {
+      "id": "atu-01",
+      "materia": "atualidades",
+      "nome": "Atualidades: política nacional (a partir do 1º sem./2026)"
+    },
+    {
+      "id": "atu-02",
+      "materia": "atualidades",
+      "nome": "Atualidades: economia (a partir do 1º sem./2026)"
+    },
+    {
+      "id": "atu-03",
+      "materia": "atualidades",
+      "nome": "Atualidades: sociedade e cultura (a partir do 1º sem./2026)"
+    },
+    {
+      "id": "atu-04",
+      "materia": "atualidades",
+      "nome": "Atualidades: cenário internacional (a partir do 1º sem./2026)"
+    },
+    {
+      "id": "epd-01",
+      "materia": "atualidades",
+      "nome": "Estatuto da Pessoa com Deficiência – disposições gerais e igualdade (arts. 1º a 13)",
+      "lei": "epd",
+      "arts": [
+        "1-13"
+      ]
+    },
+    {
+      "id": "epd-02",
+      "materia": "atualidades",
+      "nome": "Estatuto da Pessoa com Deficiência – direito ao trabalho (arts. 34 a 38)",
+      "lei": "epd",
+      "arts": [
+        "34-38"
+      ]
+    },
+    {
+      "id": "epd-03",
+      "materia": "atualidades",
+      "nome": "Estatuto da Pessoa com Deficiência – acesso à justiça (arts. 79 a 87)",
+      "lei": "epd",
+      "arts": [
+        "79-87"
+      ]
+    },
+    {
+      "id": "mat-01",
+      "materia": "matematica",
+      "nome": "Operações com números reais, MMC e MDC"
+    },
+    {
+      "id": "mat-02",
+      "materia": "matematica",
+      "nome": "Razão, proporção e regra de três simples e composta"
+    },
+    {
+      "id": "mat-03",
+      "materia": "matematica",
+      "nome": "Porcentagem e juros simples"
+    },
+    {
+      "id": "mat-04",
+      "materia": "matematica",
+      "nome": "Média aritmética simples e ponderada"
+    },
+    {
+      "id": "mat-05",
+      "materia": "matematica",
+      "nome": "Equações de 1º e 2º grau e sistemas de 1º grau"
+    },
+    {
+      "id": "mat-06",
+      "materia": "matematica",
+      "nome": "Tabelas, gráficos e sistemas de medidas"
+    },
+    {
+      "id": "mat-07",
+      "materia": "matematica",
+      "nome": "Geometria: perímetro, área, volume, ângulo e Pitágoras"
+    },
+    {
+      "id": "mat-08",
+      "materia": "matematica",
+      "nome": "Resolução de situações-problema"
+    },
+    {
+      "id": "rl-01",
+      "materia": "raciocinio",
+      "nome": "Relações arbitrárias entre pessoas, lugares, objetos e eventos; dedução"
+    },
+    {
+      "id": "rl-02",
+      "materia": "raciocinio",
+      "nome": "Sequências numéricas e figurais"
+    },
+    {
+      "id": "rl-03",
+      "materia": "raciocinio",
+      "nome": "Estruturas lógicas e lógica da argumentação"
+    },
+    {
+      "id": "rl-04",
+      "materia": "raciocinio",
+      "nome": "Diagramas lógicos"
+    },
+    {
+      "id": "inf-01",
+      "materia": "informatica",
+      "nome": "Windows 10+: pastas, arquivos, atalhos, área de trabalho e de transferência"
+    },
+    {
+      "id": "inf-02",
+      "materia": "informatica",
+      "nome": "Microsoft 365, OneDrive e correio eletrônico"
+    },
+    {
+      "id": "inf-03",
+      "materia": "informatica",
+      "nome": "Word: formatação, cabeçalhos, colunas, marcadores e caixas de texto"
+    },
+    {
+      "id": "inf-04",
+      "materia": "informatica",
+      "nome": "Word: tabelas, quebras, numeração, legendas, índices, objetos e campos"
+    },
+    {
+      "id": "inf-05",
+      "materia": "informatica",
+      "nome": "Excel: células e fórmulas"
+    },
+    {
+      "id": "inf-06",
+      "materia": "informatica",
+      "nome": "Excel: tabelas e gráficos"
+    },
+    {
+      "id": "inf-07",
+      "materia": "informatica",
+      "nome": "Teams: chats, chamadas, grupos, reuniões, gravação e integração com o Office"
+    },
+    {
+      "id": "inf-08",
+      "materia": "informatica",
+      "nome": "Internet: URL, links, sites, busca e impressão"
+    }
+  ]
+}
