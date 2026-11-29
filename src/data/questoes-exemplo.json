@@ -1,0 +1,341 @@
+[
+  {
+    "id": "ex-cpc-212",
+    "bloco": "II", "materia": "processo_civil", "topico": "cpc-10", "dispositivos": ["cpc:212"],
+    "enunciado": "De acordo com o Código de Processo Civil, os atos processuais serão realizados em dias úteis,",
+    "alternativas": {
+      "A": "das 6 às 18 horas, sendo vedada a realização de citações nos feriados.",
+      "B": "das 6 às 20 horas, e, independentemente de autorização judicial, as citações, intimações e penhoras poderão realizar-se no período de férias forenses, onde as houver, e nos feriados ou dias úteis fora desse horário, observado o art. 5º, XI, da Constituição Federal.",
+      "C": "das 8 às 20 horas, podendo as citações realizar-se nos feriados somente mediante autorização judicial.",
+      "D": "das 6 às 20 horas, sendo vedada a realização de penhoras durante as férias forenses.",
+      "E": "das 7 às 19 horas, salvo urgência reconhecida pelo escrivão ou chefe de secretaria."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "O art. 212 do CPC fixa o horário dos atos processuais (dias úteis, das 6h às 20h) e, no § 2º, autoriza que citações, intimações e penhoras sejam feitas fora desse horário, em férias e feriados, SEM precisar de autorização do juiz – sempre respeitando a inviolabilidade do domicílio (art. 5º, XI, da CF).",
+    "explicacao_raciocinio": "Guarde dois números (6 e 20) e uma ideia: para citação, intimação e penhora fora do horário NÃO é preciso autorização judicial. A VUNESP costuma trocar o horário (18h, 8h, 7h–19h) ou inventar a exigência de autorização.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CPC, art. 212, caput: \"Os atos processuais serão realizados em dias úteis, das 6 (seis) às 20 (vinte) horas.\"", "comentario": "Errada. O horário termina às 20h, e o § 2º permite citações em feriados." },
+      "B": { "texto_legal": "CPC, art. 212, § 2º: \"Independentemente de autorização judicial, as citações, intimações e penhoras poderão realizar-se no período de férias forenses, onde as houver, e nos feriados ou dias úteis fora do horário estabelecido neste artigo, observado o disposto no art. 5º, inciso XI, da Constituição Federal.\"", "comentario": "Correta. É a reprodução do caput combinado com o § 2º." },
+      "C": { "texto_legal": "CPC, art. 212, caput e § 2º (ver alternativa B).", "comentario": "Errada. O início é às 6h, e a lei dispensa autorização judicial." },
+      "D": { "texto_legal": "CPC, art. 212, § 2º (ver alternativa B).", "comentario": "Errada. A penhora é justamente um dos atos que podem ocorrer nas férias forenses." },
+      "E": { "texto_legal": "CPC, art. 212, caput (ver alternativa A).", "comentario": "Errada. Horário trocado e exceção inventada." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cpc-252",
+    "bloco": "II", "materia": "processo_civil", "topico": "cpc-13", "dispositivos": ["cpc:252"],
+    "enunciado": "Nos termos do Código de Processo Civil, quando, por 2 (duas) vezes, o oficial de justiça houver procurado o citando em seu domicílio ou residência sem o encontrar, deverá, havendo suspeita de ocultação,",
+    "alternativas": {
+      "A": "certificar o ocorrido e devolver o mandado para que se proceda à citação por edital.",
+      "B": "intimar qualquer pessoa da família ou, em sua falta, qualquer vizinho de que, no dia útil imediato, voltará a fim de efetuar a citação, na hora que designar.",
+      "C": "intimar qualquer vizinho de que, no prazo de até 5 (cinco) dias, voltará a fim de efetuar a citação, independentemente de designação de horário.",
+      "D": "comunicar o fato ao juiz, solicitando-lhe ordem de arrombamento.",
+      "E": "intimar o porteiro do edifício de que voltará no terceiro dia útil, sob pena de citação ficta."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "É a citação com hora certa (CPC, arts. 252 a 254): duas tentativas frustradas + suspeita de ocultação → o oficial intima alguém da família (ou, na falta, um vizinho) de que voltará no dia útil imediato, na hora que designar.",
+    "explicacao_raciocinio": "Palavras-chave: 2 vezes · suspeita de ocultação · família, na falta vizinho · dia útil IMEDIATO · hora que designar. Qualquer troca (5 dias, terceiro dia, só vizinho) torna a alternativa errada.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CPC, art. 252, caput: \"Quando, por 2 (duas) vezes, o oficial de justiça houver procurado o citando em seu domicílio ou residência sem o encontrar, deverá, havendo suspeita de ocultação, intimar qualquer pessoa da família ou, em sua falta, qualquer vizinho de que, no dia útil imediato, voltará a fim de efetuar a citação, na hora que designar.\"", "comentario": "Errada. Havendo suspeita de ocultação, a lei manda fazer a citação com hora certa, não por edital." },
+      "B": { "texto_legal": "CPC, art. 252, caput (ver alternativa A).", "comentario": "Correta. Reprodução literal do caput." },
+      "C": { "texto_legal": "CPC, art. 252, caput (ver alternativa A).", "comentario": "Errada. É no dia útil imediato e na hora que o oficial designar; e o vizinho só é intimado na falta de pessoa da família." },
+      "D": { "texto_legal": "CPC, art. 846, caput: \"Se o executado fechar as portas da casa a fim de obstar a penhora dos bens, o oficial de justiça comunicará o fato ao juiz, solicitando-lhe ordem de arrombamento.\"", "comentario": "Errada. O pedido de arrombamento é da penhora (art. 846), não da citação." },
+      "E": { "texto_legal": "CPC, art. 252, caput (ver alternativa A). O parágrafo único trata dos condomínios edilícios e loteamentos com controle de acesso – confira o texto oficial.", "comentario": "Errada. O prazo é o dia útil imediato, não o terceiro dia útil." }
+    },
+    "dificuldade": "media", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cpc-846",
+    "bloco": "II", "materia": "processo_civil", "topico": "cpc-20", "dispositivos": ["cpc:846"],
+    "enunciado": "Durante o cumprimento de mandado de penhora, o executado fecha as portas da casa a fim de obstar a penhora dos bens. Nessa situação, conforme o CPC, o oficial de justiça",
+    "alternativas": {
+      "A": "arrombará as portas imediatamente, independentemente de ordem judicial, lavrando auto circunstanciado.",
+      "B": "comunicará o fato ao juiz, solicitando-lhe ordem de arrombamento.",
+      "C": "certificará a recusa e devolverá o mandado, cabendo ao exequente indicar outros bens.",
+      "D": "poderá arrombar as portas, desde que acompanhado de 1 (uma) testemunha.",
+      "E": "intimará o executado com hora certa para que abra as portas no dia útil imediato."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "O oficial não arromba por conta própria: comunica ao juiz e pede ordem de arrombamento. Deferida a ordem, 2 oficiais cumprem o mandado e lavram auto circunstanciado assinado por 2 testemunhas.",
+    "explicacao_raciocinio": "Fluxo: portas fechadas → comunica ao juiz → ordem → 2 oficiais + 2 testemunhas + auto circunstanciado. Desconfie de alternativas que dispensam a ordem judicial ou mudam a quantidade de oficiais e testemunhas.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CPC, art. 846, caput: \"Se o executado fechar as portas da casa a fim de obstar a penhora dos bens, o oficial de justiça comunicará o fato ao juiz, solicitando-lhe ordem de arrombamento.\"", "comentario": "Errada. É preciso ordem judicial." },
+      "B": { "texto_legal": "CPC, art. 846, caput (ver alternativa A).", "comentario": "Correta. Reprodução literal." },
+      "C": { "texto_legal": "CPC, art. 846, caput (ver alternativa A).", "comentario": "Errada. A lei prevê o pedido de arrombamento, não a simples devolução do mandado." },
+      "D": { "texto_legal": "CPC, art. 846, § 1º: \"Deferido o pedido, 2 (dois) oficiais de justiça cumprirão o mandado, arrombando cômodos e móveis em que se presuma estarem os bens, e lavrarão de tudo auto circunstanciado, que será assinado por 2 (duas) testemunhas presentes à diligência.\"", "comentario": "Errada. Exige ordem judicial, 2 oficiais e 2 testemunhas." },
+      "E": { "texto_legal": "CPC, art. 252, caput (citação com hora certa) – instituto diferente.", "comentario": "Errada. A hora certa é modalidade de citação, não de penhora." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cpc-154",
+    "bloco": "II", "materia": "processo_civil", "topico": "cpc-08", "dispositivos": ["cpc:154", "cpc:152"],
+    "enunciado": "Nos termos do Código de Processo Civil, incumbe ao oficial de justiça, entre outras atribuições,",
+    "alternativas": {
+      "A": "certificar, em mandado, proposta de autocomposição apresentada por qualquer das partes, na ocasião de realização de ato de comunicação que lhe couber.",
+      "B": "homologar o acordo celebrado entre as partes no momento da citação, desde que reduzido a termo.",
+      "C": "fazer pessoalmente citações, prisões, penhoras e arrestos, sempre na presença obrigatória de 3 (três) testemunhas.",
+      "D": "redigir, na forma legal, os ofícios, os mandados e as cartas precatórias do juízo.",
+      "E": "efetuar avaliações somente quando não houver perito judicial cadastrado na comarca."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "O art. 154 lista as incumbências do oficial de justiça. Uma novidade do CPC/2015 é o inciso VI: certificar no mandado a proposta de autocomposição feita por qualquer das partes durante o ato de comunicação.",
+    "explicacao_raciocinio": "O oficial CERTIFICA a proposta; quem homologa é o juiz. As diligências são feitas \"sempre que possível\" na presença de 2 testemunhas (não 3, e não obrigatoriamente). Redigir mandados é tarefa do escrivão/chefe de secretaria.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CPC, art. 154, VI: \"certificar, em mandado, proposta de autocomposição apresentada por qualquer das partes, na ocasião de realização de ato de comunicação que lhe couber.\"", "comentario": "Correta. Reprodução literal do inciso VI." },
+      "B": { "texto_legal": "CPC, art. 154, VI e parágrafo único (o juiz ordena a intimação da parte contrária para se manifestar sobre a proposta) – confira o texto oficial.", "comentario": "Errada. O oficial apenas certifica; não homologa acordos." },
+      "C": { "texto_legal": "CPC, art. 154, I: \"fazer pessoalmente citações, prisões, penhoras, arrestos e demais diligências próprias do seu ofício, sempre que possível na presença de 2 (duas) testemunhas, certificando no mandado o ocorrido, com menção ao lugar, ao dia e à hora;\"", "comentario": "Errada. São 2 testemunhas e \"sempre que possível\", não obrigatoriamente." },
+      "D": { "texto_legal": "CPC, art. 152, I: \"redigir, na forma legal, os ofícios, os mandados, as cartas precatórias e os demais atos que pertençam ao seu ofício;\"", "comentario": "Errada. É incumbência do escrivão ou chefe de secretaria (art. 152), não do oficial." },
+      "E": { "texto_legal": "CPC, art. 154, V: \"efetuar avaliações, quando for o caso;\"", "comentario": "Errada. A lei não traz essa condição; diz apenas \"quando for o caso\"." }
+    },
+    "dificuldade": "media", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cpc-219",
+    "bloco": "II", "materia": "processo_civil", "topico": "cpc-11", "dispositivos": ["cpc:218", "cpc:219"],
+    "enunciado": "Acerca dos prazos processuais no Código de Processo Civil, é correto afirmar que, na contagem de prazo em dias, estabelecido por lei ou pelo juiz,",
+    "alternativas": {
+      "A": "computar-se-ão somente os dias úteis e, inexistindo preceito legal ou prazo determinado pelo juiz, será de 5 (cinco) dias o prazo para a prática de ato processual a cargo da parte.",
+      "B": "computar-se-ão os dias corridos e, inexistindo preceito legal ou prazo determinado pelo juiz, será de 5 (cinco) dias o prazo para a prática de ato processual a cargo da parte.",
+      "C": "computar-se-ão somente os dias úteis e, inexistindo preceito legal ou prazo determinado pelo juiz, será de 10 (dez) dias o prazo para a prática de ato processual a cargo da parte.",
+      "D": "computar-se-ão os dias corridos e, inexistindo preceito legal ou prazo determinado pelo juiz, será de 15 (quinze) dias o prazo para a prática de ato processual a cargo da parte.",
+      "E": "computar-se-ão somente os dias úteis, salvo se o juiz, de ofício, determinar a contagem em dias corridos."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "No CPC/2015, prazos em dias contam apenas os dias úteis (art. 219). Se não houver prazo na lei nem fixado pelo juiz, o prazo da parte é de 5 dias (art. 218, § 3º).",
+    "explicacao_raciocinio": "Dois dados para decorar juntos: \"dias úteis\" + \"5 dias\" (prazo supletivo). A banca troca por \"dias corridos\" (regra do CPP, não do CPC) ou por 10/15 dias.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CPC, art. 219, caput: \"Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, computar-se-ão somente os dias úteis.\" · Art. 218, § 3º: \"Inexistindo preceito legal ou prazo determinado pelo juiz, será de 5 (cinco) dias o prazo para a prática de ato processual a cargo da parte.\"", "comentario": "Correta. Junta os dois dispositivos literalmente." },
+      "B": { "texto_legal": "CPC, art. 219, caput (ver alternativa A).", "comentario": "Errada. No CPC, contam-se só os dias úteis." },
+      "C": { "texto_legal": "CPC, art. 218, § 3º (ver alternativa A).", "comentario": "Errada. O prazo supletivo é de 5 dias." },
+      "D": { "texto_legal": "CPC, arts. 218, § 3º, e 219 (ver alternativa A).", "comentario": "Errada nas duas partes." },
+      "E": { "texto_legal": "CPC, art. 219, caput (ver alternativa A).", "comentario": "Errada. A lei não prevê essa exceção." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cpp-362",
+    "bloco": "II", "materia": "processo_penal", "topico": "cpp-08", "dispositivos": ["cpp:351", "cpp:361", "cpp:362"],
+    "enunciado": "Segundo o Código de Processo Penal, verificando que o réu se oculta para não ser citado, o oficial de justiça",
+    "alternativas": {
+      "A": "devolverá o mandado para que o réu seja citado por edital, com o prazo de 15 (quinze) dias.",
+      "B": "certificará a ocorrência e procederá à citação com hora certa.",
+      "C": "requisitará força policial para a condução coercitiva do réu à presença do juiz.",
+      "D": "certificará a ocorrência, e o juiz decretará a revelia, prosseguindo o processo sem a presença do réu.",
+      "E": "procederá à citação por carta registrada com aviso de recebimento."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "Desde 2008 o CPP admite a citação com hora certa (art. 362) quando o réu se oculta. Já o réu que simplesmente não é encontrado é citado por edital com prazo de 15 dias (art. 361).",
+    "explicacao_raciocinio": "Diferencie: OCULTA → hora certa (art. 362). NÃO ENCONTRADO → edital de 15 dias (art. 361). A regra geral é a citação por mandado quando o réu está no território do juiz (art. 351).",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CPP, art. 361: \"Se o réu não for encontrado, será citado por edital, com o prazo de 15 (quinze) dias.\"", "comentario": "Errada. O edital é para o réu não encontrado; para o réu que se oculta, a lei prevê hora certa." },
+      "B": { "texto_legal": "CPP, art. 362, caput: \"Verificando que o réu se oculta para não ser citado, o oficial de justiça certificará a ocorrência e procederá à citação com hora certa, na forma estabelecida nos arts. 227 a 229 da Lei nº 5.869, de 11 de janeiro de 1973 - Código de Processo Civil.\"", "comentario": "Correta. (A remissão ao CPC/1973 hoje se entende feita aos arts. 252 a 254 do CPC/2015.)" },
+      "C": { "texto_legal": "CPP, art. 362, caput (ver alternativa B).", "comentario": "Errada. Não há previsão de condução coercitiva nessa hipótese." },
+      "D": { "texto_legal": "CPP, art. 362, caput e parágrafo único – confira o texto oficial do parágrafo único.", "comentario": "Errada. Primeiro faz-se a citação com hora certa; a alternativa pula essa etapa." },
+      "E": { "texto_legal": "CPP, art. 351: \"A citação inicial far-se-á por mandado, quando o réu estiver no território sujeito à jurisdição do juiz que a houver ordenado.\"", "comentario": "Errada. O CPP não prevê citação por carta com AR para essa situação." }
+    },
+    "dificuldade": "media", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cp-327",
+    "bloco": "II", "materia": "penal", "topico": "cp-08", "dispositivos": ["cp:327"],
+    "enunciado": "Para os efeitos penais, nos termos do Código Penal, considera-se funcionário público quem",
+    "alternativas": {
+      "A": "exerce cargo público efetivo, mediante remuneração paga pelos cofres públicos.",
+      "B": "embora transitoriamente ou sem remuneração, exerce cargo, emprego ou função pública.",
+      "C": "exerce cargo em comissão, desde que remunerado.",
+      "D": "exerce função pública por período superior a 6 (seis) meses.",
+      "E": "foi aprovado em concurso público, ainda que não tenha tomado posse."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "O conceito penal de funcionário público é amplo: basta exercer cargo, emprego ou função pública, ainda que de forma transitória e sem receber nada (ex.: jurado, mesário).",
+    "explicacao_raciocinio": "Palavras-chave do art. 327: \"transitoriamente\" e \"sem remuneração\". Toda alternativa que exige remuneração, efetividade ou prazo mínimo está errada.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CP, art. 327, caput: \"Considera-se funcionário público, para os efeitos penais, quem, embora transitoriamente ou sem remuneração, exerce cargo, emprego ou função pública.\"", "comentario": "Errada. Não se exige efetividade nem remuneração." },
+      "B": { "texto_legal": "CP, art. 327, caput (ver alternativa A).", "comentario": "Correta. Reprodução literal." },
+      "C": { "texto_legal": "CP, art. 327, caput (ver alternativa A).", "comentario": "Errada. A remuneração é irrelevante." },
+      "D": { "texto_legal": "CP, art. 327, caput (ver alternativa A).", "comentario": "Errada. Basta o exercício transitório; não há prazo mínimo." },
+      "E": { "texto_legal": "CP, art. 327, caput (ver alternativa A).", "comentario": "Errada. O que importa é EXERCER cargo, emprego ou função; aprovação sem exercício não basta." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cp-330",
+    "bloco": "II", "materia": "penal", "topico": "cp-09", "dispositivos": ["cp:329", "cp:330", "cp:331", "cp:319", "cp:345"],
+    "enunciado": "Durante o cumprimento de um mandado, o destinatário, sem empregar violência ou ameaça e sem ofender o servidor, simplesmente se recusa a cumprir a ordem legal transmitida pelo oficial de justiça. Em tese, a conduta descrita amolda-se ao crime de",
+    "alternativas": {
+      "A": "resistência.",
+      "B": "desobediência.",
+      "C": "desacato.",
+      "D": "prevaricação.",
+      "E": "exercício arbitrário das próprias razões."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "Resistência exige violência ou ameaça; desacato exige ofensa/menosprezo ao funcionário; desobediência é o simples descumprimento de ordem legal de funcionário público.",
+    "explicacao_raciocinio": "Pergunte-se: houve violência/ameaça? (resistência) Houve ofensa? (desacato) Só não cumpriu a ordem? (desobediência). Prevaricação é crime do próprio funcionário.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CP, art. 329: \"Opor-se à execução de ato legal, mediante violência ou ameaça a funcionário competente para executá-lo ou a quem lhe esteja prestando auxílio: Pena - detenção, de dois meses a dois anos.\"", "comentario": "Errada. O enunciado afasta violência e ameaça." },
+      "B": { "texto_legal": "CP, art. 330: \"Desobedecer a ordem legal de funcionário público: Pena - detenção, de quinze dias a seis meses, e multa.\"", "comentario": "Correta. Simples descumprimento de ordem legal." },
+      "C": { "texto_legal": "CP, art. 331: \"Desacatar funcionário público no exercício da função ou em razão dela: Pena - detenção, de seis meses a dois anos, ou multa.\"", "comentario": "Errada. Não houve ofensa ao servidor." },
+      "D": { "texto_legal": "CP, art. 319: \"Retardar ou deixar de praticar, indevidamente, ato de ofício, ou praticá-lo contra disposição expressa de lei, para satisfazer interesse ou sentimento pessoal: Pena - detenção, de três meses a um ano, e multa.\"", "comentario": "Errada. Prevaricação é crime praticado pelo funcionário público, não pelo particular." },
+      "E": { "texto_legal": "CP, art. 345: \"Fazer justiça pelas próprias mãos, para satisfazer pretensão, embora legítima, salvo quando a lei o permite: Pena - detenção, de quinze dias a um mês, ou multa, além da pena correspondente à violência.\"", "comentario": "Errada. Não há pretensão sendo satisfeita por conta própria." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cf-5-xi",
+    "bloco": "II", "materia": "constitucional", "topico": "cf-02", "dispositivos": ["cf:5"],
+    "enunciado": "Nos termos da Constituição Federal, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo",
+    "alternativas": {
+      "A": "em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial.",
+      "B": "em caso de flagrante delito, somente durante o dia, ou por determinação judicial, a qualquer hora.",
+      "C": "por determinação judicial, a qualquer hora do dia ou da noite, se houver urgência.",
+      "D": "por determinação da autoridade policial, durante o dia, ou para prestar socorro.",
+      "E": "em caso de desastre ou para prestar socorro, durante o dia, ou por determinação judicial, durante a noite."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "Flagrante, desastre e socorro autorizam a entrada a qualquer hora. A ordem judicial só autoriza a entrada DURANTE O DIA. Isso é essencial para o oficial de justiça: mandado não se cumpre à noite dentro da casa sem consentimento.",
+    "explicacao_raciocinio": "Separe em dois grupos: (1) flagrante/desastre/socorro → qualquer hora; (2) determinação judicial → só de dia. Autoridade policial sozinha não autoriza.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CF, art. 5º, XI: \"a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial;\"", "comentario": "Correta. Reprodução literal." },
+      "B": { "texto_legal": "CF, art. 5º, XI (ver alternativa A).", "comentario": "Errada. Inverteu: o flagrante vale a qualquer hora; a ordem judicial, só de dia." },
+      "C": { "texto_legal": "CF, art. 5º, XI (ver alternativa A).", "comentario": "Errada. Ordem judicial só durante o dia." },
+      "D": { "texto_legal": "CF, art. 5º, XI (ver alternativa A).", "comentario": "Errada. A Constituição fala em determinação JUDICIAL, não policial." },
+      "E": { "texto_legal": "CF, art. 5º, XI (ver alternativa A).", "comentario": "Errada. Desastre e socorro não têm limite de horário; ordem judicial não vale à noite." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-cc-71",
+    "bloco": "II", "materia": "civil", "topico": "cc-03", "dispositivos": ["cc:70", "cc:71", "cc:72", "cc:73"],
+    "enunciado": "De acordo com o Código Civil, se a pessoa natural tiver diversas residências, onde, alternadamente, viva,",
+    "alternativas": {
+      "A": "considerar-se-á domicílio seu qualquer delas.",
+      "B": "seu domicílio será o da residência mais antiga.",
+      "C": "seu domicílio será, para todos os efeitos, o lugar onde exerce a profissão.",
+      "D": "ter-se-á por domicílio o lugar onde for encontrada.",
+      "E": "deverá declarar em cartório qual delas constitui seu domicílio, sob pena de nulidade dos atos de citação."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "O Código Civil admite pluralidade de domicílios: quem tem várias residências onde vive alternadamente tem domicílio em qualquer delas (art. 71).",
+    "explicacao_raciocinio": "Cada artigo do capítulo de domicílio responde a uma situação: residência com ânimo definitivo (70), várias residências (71), profissão (72), sem residência habitual (73). A pegadinha é misturar as hipóteses.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "CC, art. 71: \"Se, porém, a pessoa natural tiver diversas residências, onde, alternadamente, viva, considerar-se-á domicílio seu qualquer delas.\"", "comentario": "Correta. Reprodução literal." },
+      "B": { "texto_legal": "CC, art. 71 (ver alternativa A).", "comentario": "Errada. Não há critério de antiguidade." },
+      "C": { "texto_legal": "CC, art. 72: \"É também domicílio da pessoa natural, quanto às relações concernentes à profissão, o lugar onde esta é exercida.\"", "comentario": "Errada. O local da profissão é domicílio só quanto às relações profissionais, e não \"para todos os efeitos\"." },
+      "D": { "texto_legal": "CC, art. 73: \"Ter-se-á por domicílio da pessoa natural, que não tenha residência habitual, o lugar onde for encontrada.\"", "comentario": "Errada. Essa regra é para quem NÃO tem residência habitual." },
+      "E": { "texto_legal": "CC, art. 71 (ver alternativa A).", "comentario": "Errada. Exigência inexistente na lei." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-epd-2",
+    "bloco": "III", "materia": "atualidades", "topico": "epd-01", "dispositivos": ["epd:2"],
+    "enunciado": "Conforme o Estatuto da Pessoa com Deficiência (Lei nº 13.146/2015), considera-se pessoa com deficiência aquela que tem impedimento",
+    "alternativas": {
+      "A": "de longo prazo de natureza física, mental, intelectual ou sensorial, o qual, em interação com uma ou mais barreiras, pode obstruir sua participação plena e efetiva na sociedade em igualdade de condições com as demais pessoas.",
+      "B": "temporário de natureza física ou mental, o qual, em interação com uma ou mais barreiras, pode obstruir sua participação plena e efetiva na sociedade.",
+      "C": "de natureza exclusivamente física ou sensorial, desde que atestado por laudo médico oficial.",
+      "D": "de longo prazo de natureza física, mental, intelectual ou sensorial, desde que reconhecido em sentença de interdição.",
+      "E": "de longo prazo de natureza física, mental, intelectual ou sensorial, independentemente de qualquer interação com barreiras."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "O EPD adota o modelo social de deficiência: o que caracteriza a deficiência é o impedimento de longo prazo EM INTERAÇÃO com barreiras que podem obstruir a participação plena na sociedade.",
+    "explicacao_raciocinio": "Três peças obrigatórias: longo prazo · física, mental, intelectual ou sensorial · interação com barreiras. Falta uma delas → errada.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "Lei 13.146/2015, art. 2º, caput: \"Considera-se pessoa com deficiência aquela que tem impedimento de longo prazo de natureza física, mental, intelectual ou sensorial, o qual, em interação com uma ou mais barreiras, pode obstruir sua participação plena e efetiva na sociedade em igualdade de condições com as demais pessoas.\"", "comentario": "Correta. Reprodução literal." },
+      "B": { "texto_legal": "Lei 13.146/2015, art. 2º, caput (ver alternativa A).", "comentario": "Errada. O impedimento é de longo prazo, e a lista inclui intelectual e sensorial." },
+      "C": { "texto_legal": "Lei 13.146/2015, art. 2º, caput (ver alternativa A). A avaliação, quando necessária, é biopsicossocial (§ 1º) – confira o texto oficial.", "comentario": "Errada. Não é \"exclusivamente\" física ou sensorial." },
+      "D": { "texto_legal": "Lei 13.146/2015, art. 2º, caput (ver alternativa A).", "comentario": "Errada. A lei não exige interdição." },
+      "E": { "texto_legal": "Lei 13.146/2015, art. 2º, caput (ver alternativa A).", "comentario": "Errada. A interação com barreiras é elemento essencial do conceito." }
+    },
+    "dificuldade": "media", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-pt-crase",
+    "bloco": "I", "materia": "portugues", "topico": "pt-12", "dispositivos": [],
+    "enunciado": "Assinale a alternativa em que o acento indicativo de crase está empregado de acordo com a norma-padrão da língua portuguesa.",
+    "alternativas": {
+      "A": "O oficial de justiça dirigiu-se à residência do executado logo pela manhã.",
+      "B": "O mandado foi entregue à uma vizinha do réu, que se comprometeu a avisá-lo.",
+      "C": "O oficial passou à certificar o ocorrido no verso do mandado.",
+      "D": "A audiência foi remarcada para daqui à duas semanas.",
+      "E": "O oficial ficou frente à frente com o executado durante a diligência."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "Crase = preposição \"a\" + artigo feminino \"a\". Só ocorre antes de palavra feminina que admita artigo e quando o termo regente exigir a preposição.",
+    "explicacao_raciocinio": "Teste da troca: troque a palavra feminina por uma masculina. \"Dirigiu-se AO escritório\" → então \"dirigiu-se À residência\" (crase). Não há crase antes de artigo indefinido (uma), de verbo (certificar), de numeral sem artigo (duas semanas) nem em expressões com palavras repetidas (frente a frente).",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "Regra gramatical: \"dirigir-se a\" + \"a residência\" = \"à residência\" (troca: \"dirigiu-se ao escritório\").", "comentario": "Correta." },
+      "B": { "texto_legal": "Regra gramatical: não ocorre crase antes de artigo indefinido (\"uma\").", "comentario": "Errada. O correto é \"entregue a uma vizinha\"." },
+      "C": { "texto_legal": "Regra gramatical: não ocorre crase antes de verbo.", "comentario": "Errada. O correto é \"passou a certificar\"." },
+      "D": { "texto_legal": "Regra gramatical: não há crase antes de numeral que indica quantidade sem artigo; aqui \"a\" é só preposição.", "comentario": "Errada. O correto é \"daqui a duas semanas\"." },
+      "E": { "texto_legal": "Regra gramatical: não há crase em expressões formadas por palavras repetidas (frente a frente, cara a cara).", "comentario": "Errada. O correto é \"frente a frente\"." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-mat-porcent",
+    "bloco": "III", "materia": "matematica", "topico": "mat-03", "dispositivos": [],
+    "enunciado": "Um oficial de justiça cumpriu 48 mandados em uma semana. Na semana seguinte, cumpriu 25% a mais do que na anterior. O número de mandados cumpridos na segunda semana foi",
+    "alternativas": { "A": "52.", "B": "56.", "C": "60.", "D": "64.", "E": "73." },
+    "gabarito": "C",
+    "explicacao_conceito": "Aumentar 25% é multiplicar por 1,25 (100% + 25%).",
+    "explicacao_raciocinio": "25% de 48 = 48 ÷ 4 = 12. Logo, 48 + 12 = 60. Atalho: 48 × 1,25 = 60.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "Cálculo: 48 × 1,25 = 60.", "comentario": "Errada. Somou só 4 (confundiu 25% com ÷12)." },
+      "B": { "texto_legal": "Cálculo: 48 × 1,25 = 60.", "comentario": "Errada." },
+      "C": { "texto_legal": "Cálculo: 25% de 48 = 12; 48 + 12 = 60.", "comentario": "Correta." },
+      "D": { "texto_legal": "Cálculo: 48 × 1,25 = 60.", "comentario": "Errada. 64 seria um aumento de 33,3%." },
+      "E": { "texto_legal": "Cálculo: 48 × 1,25 = 60.", "comentario": "Errada. Somou 25 unidades em vez de 25%." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-rl-negacao",
+    "bloco": "III", "materia": "raciocinio", "topico": "rl-03", "dispositivos": [],
+    "enunciado": "Considere a afirmação: \"Todo oficial de justiça é servidor público\". Uma negação lógica dessa afirmação é:",
+    "alternativas": {
+      "A": "Nenhum oficial de justiça é servidor público.",
+      "B": "Algum oficial de justiça não é servidor público.",
+      "C": "Todo servidor público é oficial de justiça.",
+      "D": "Todo oficial de justiça não é servidor público.",
+      "E": "Algum servidor público não é oficial de justiça."
+    },
+    "gabarito": "B",
+    "explicacao_conceito": "A negação de \"Todo A é B\" é \"Algum A não é B\" (basta um contraexemplo para derrubar o \"todo\").",
+    "explicacao_raciocinio": "Para provar que \"todo oficial é servidor\" é falso, basta mostrar UM oficial que não é servidor. \"Nenhum\" é exagero (é a contrária, não a negação).",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "Lógica: \"Nenhum A é B\" é a proposição contrária de \"Todo A é B\", não sua negação.", "comentario": "Errada." },
+      "B": { "texto_legal": "Lógica: ~(Todo A é B) ≡ Algum A não é B.", "comentario": "Correta." },
+      "C": { "texto_legal": "Lógica: é a recíproca, outra proposição.", "comentario": "Errada." },
+      "D": { "texto_legal": "Lógica: \"Todo A não é B\" equivale a \"Nenhum A é B\".", "comentario": "Errada." },
+      "E": { "texto_legal": "Lógica: inverte os conjuntos.", "comentario": "Errada." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  },
+  {
+    "id": "ex-inf-desfazer",
+    "bloco": "III", "materia": "informatica", "topico": "inf-03", "dispositivos": [],
+    "enunciado": "No Microsoft Word (Microsoft 365), em sua configuração padrão, o atalho de teclado Ctrl + Z é utilizado para",
+    "alternativas": {
+      "A": "desfazer a última ação realizada.",
+      "B": "refazer a última ação desfeita.",
+      "C": "recortar o conteúdo selecionado.",
+      "D": "colar o conteúdo da área de transferência.",
+      "E": "fechar o documento sem salvar as alterações."
+    },
+    "gabarito": "A",
+    "explicacao_conceito": "Ctrl + Z é o atalho universal de \"Desfazer\" no Windows e no Microsoft 365.",
+    "explicacao_raciocinio": "Associe: Z = \"zerar\" a última ação. Refazer costuma ser Ctrl + Y; recortar Ctrl + X; colar Ctrl + V.",
+    "fundamento_por_alternativa": {
+      "A": { "texto_legal": "Atalho padrão do Office: Ctrl + Z = Desfazer.", "comentario": "Correta." },
+      "B": { "texto_legal": "Atalho padrão do Office: Ctrl + Y = Refazer.", "comentario": "Errada." },
+      "C": { "texto_legal": "Atalho padrão: Ctrl + X = Recortar.", "comentario": "Errada." },
+      "D": { "texto_legal": "Atalho padrão: Ctrl + V = Colar.", "comentario": "Errada." },
+      "E": { "texto_legal": "Não é a função de Ctrl + Z.", "comentario": "Errada." }
+    },
+    "dificuldade": "facil", "origem": "exemplo – conferir com a lei seca", "exemplo": true
+  }
+]
