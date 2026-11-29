@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { confirmar } from '../components/Dialogo';
 import { aplicarTema, lerTema, type Tema } from '../components/Layout';
-import { Botao, Cartao, Titulo, baixarArquivo, campo, cx, lerArquivo } from '../components/ui';
+import { Botao, Cartao, Titulo, campo, cx, lerArquivo } from '../components/ui';
 import { hoje } from '../lib/datas';
 import { edital } from '../lib/edital';
 import { importarFlashcardsTexto, importarQuestoesTexto } from '../lib/importacao';
+import { ouvirStatus, salvarArquivo, statusNuvem, type StatusNuvem } from '../store/nuvem';
 import { QUESTOES_EXEMPLO, extrairDados, useStore, type Dados } from '../store/store';
 
 const MODELO_CSV_QUESTOES =
@@ -23,15 +25,39 @@ export default function Config() {
   const gerarPlano = useStore((s) => s.gerarPlano);
   const apagarTudo = useStore((s) => s.apagarTudo);
   const refBackup = useRef<HTMLInputElement>(null);
+  const refTextoBackup = useRef<HTMLTextAreaElement>(null);
+  const [textoBackup, setTextoBackup] = useState('');
+  const [textoRestaurar, setTextoRestaurar] = useState('');
+  const [nuvem, setNuvem] = useState<StatusNuvem>(statusNuvem());
+  useEffect(() => { const off = ouvirStatus(setNuvem); return () => { off(); }; }, []);
   const refQuestoes = useRef<HTMLInputElement>(null);
   const refCartoes = useRef<HTMLInputElement>(null);
 
   const trocarTema = (t: Tema) => { setTema(t); aplicarTema(t); };
 
-  const exportar = () => {
+  const exportar = async () => {
     const dados = extrairDados(useStore.getState());
-    baixarArquivo(`backup-oj-tjsp-${hoje()}.json`, JSON.stringify({ app: 'oj-tjsp', exportadoEm: new Date().toISOString(), dados }, null, 2));
-    setMsg({ txt: 'Backup baixado. Guarde o arquivo (Drive, e-mail, WhatsApp para você mesmo).' });
+    const json = JSON.stringify({ app: 'oj-tjsp', exportadoEm: new Date().toISOString(), dados });
+    const ok = await salvarArquivo(`backup-oj-tjsp-${hoje()}.json`, json);
+    if (ok) { setTextoBackup(''); setMsg({ txt: 'Backup salvo. Guarde o arquivo (Drive, e-mail, WhatsApp para você mesmo).' }); }
+    else { setTextoBackup(json); setMsg({ txt: 'Este aparelho não deixou salvar o arquivo. Copie o texto do backup abaixo e guarde (por exemplo, numa nota ou mensagem para você mesmo).' }); }
+  };
+  const copiarBackup = async () => {
+    try { await navigator.clipboard.writeText(textoBackup); setMsg({ txt: 'Backup copiado.' }); }
+    catch { refTextoBackup.current?.select(); setMsg({ txt: 'Selecione o texto e copie manualmente.' }); }
+  };
+  const restaurarTexto = async () => {
+    try {
+      const j = JSON.parse(textoRestaurar);
+      const dados: Partial<Dados> = j?.dados ?? j;
+      if (!Array.isArray(dados.plano)) throw new Error('o texto não parece um backup desta plataforma');
+      if (!await confirmar('Restaurar este backup? Os dados atuais serão substituídos.', true)) return;
+      restaurar(dados);
+      setTextoRestaurar('');
+      setMsg({ txt: `Backup restaurado (${dados.plano.length} dias de cronograma).` });
+    } catch (e) {
+      setMsg({ txt: `Não foi possível restaurar: ${(e as Error).message}`, erro: true });
+    }
   };
 
   const importarBackup = async (f?: File) => {
@@ -40,7 +66,7 @@ export default function Config() {
       const j = JSON.parse(await lerArquivo(f));
       const dados: Partial<Dados> = j?.dados ?? j;
       if (!Array.isArray(dados.plano)) throw new Error('arquivo não parece um backup desta plataforma');
-      if (!confirm('Restaurar este backup? Os dados atuais deste aparelho serão substituídos.')) return;
+      if (!await confirmar('Restaurar este backup? Os dados atuais serão substituídos.', true)) return;
       restaurar(dados);
       setMsg({ txt: `Backup restaurado (${dados.plano.length} dias de cronograma).` });
     } catch (e) {
@@ -86,12 +112,22 @@ export default function Config() {
 
       <Cartao titulo="Backup do progresso">
         <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">
-          Tudo fica salvo só neste aparelho. Faça backup toda semana e antes de trocar de celular ou limpar o navegador.
+          {nuvem === 'local'
+            ? 'Seus dados estão salvos só neste aparelho. Faça backup toda semana e antes de trocar de celular ou limpar o navegador.'
+            : `Seus dados ficam salvos na sua conta Claude, de forma privada, e abrem em qualquer aparelho. Situação: ${{ conectando: 'conectando…', sincronizado: 'sincronizado ✓', salvando: 'salvando…', erro: 'erro ao salvar na conta (há uma cópia neste aparelho)', local: '' }[nuvem]}. O backup em arquivo é uma garantia extra.`}
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
           <Botao onClick={exportar}>⬇ Exportar backup (JSON)</Botao>
           <Botao variante="secundario" onClick={() => refBackup.current?.click()}>⬆ Restaurar backup</Botao>
         </div>
+        {textoBackup && (
+          <div className="mt-3">
+            <textarea ref={refTextoBackup} readOnly className={cx(campo, 'font-mono text-xs')} rows={4} value={textoBackup} onFocus={(e) => e.target.select()} />
+            <Botao variante="secundario" className="mt-2 w-full" onClick={copiarBackup}>Copiar texto do backup</Botao>
+          </div>
+        )}
+        <textarea className={cx(campo, 'mt-3 font-mono text-xs')} rows={2} placeholder="…ou cole aqui o texto de um backup para restaurar" value={textoRestaurar} onChange={(e) => setTextoRestaurar(e.target.value)} />
+        <Botao variante="secundario" className="mt-2 w-full" disabled={!textoRestaurar.trim()} onClick={restaurarTexto}>Restaurar do texto colado</Botao>
         <input ref={refBackup} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { importarBackup(e.target.files?.[0]); e.target.value = ''; }} />
       </Cartao>
 
@@ -102,9 +138,9 @@ export default function Config() {
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <Botao onClick={() => refQuestoes.current?.click()}>Escolher arquivo</Botao>
-          <Botao variante="secundario" onClick={() => baixarArquivo('modelo-questoes.json', JSON.stringify([QUESTOES_EXEMPLO[0]], null, 2))}>Modelo JSON</Botao>
-          <Botao variante="secundario" onClick={() => baixarArquivo('modelo-questoes.csv', '﻿' + MODELO_CSV_QUESTOES, 'text/csv')}>Modelo CSV</Botao>
-          <Botao variante="secundario" onClick={() => baixarArquivo('materias-e-topicos.json', JSON.stringify(edital.topicos.map((t) => ({ materia: t.materia, topico: t.id, nome: t.nome })), null, 2))}>Lista de matérias/tópicos</Botao>
+          <Botao variante="secundario" onClick={() => void salvarArquivo('modelo-questoes.json', JSON.stringify([QUESTOES_EXEMPLO[0]], null, 2))}>Modelo JSON</Botao>
+          <Botao variante="secundario" onClick={() => void salvarArquivo('modelo-questoes.csv', '﻿' + MODELO_CSV_QUESTOES, 'text/csv')}>Modelo CSV</Botao>
+          <Botao variante="secundario" onClick={() => void salvarArquivo('materias-e-topicos.json', JSON.stringify(edital.topicos.map((t) => ({ materia: t.materia, topico: t.id, nome: t.nome })), null, 2))}>Lista de matérias/tópicos</Botao>
         </div>
         <input ref={refQuestoes} type="file" accept=".json,.csv,application/json,text/csv" className="hidden"
           onChange={async (e) => { const f = e.target.files?.[0]; if (f) processarQuestoes(await lerArquivo(f), f.name); e.target.value = ''; }} />
@@ -124,13 +160,13 @@ export default function Config() {
 
       <Cartao titulo="Cronograma">
         <p className="text-sm text-slate-600 dark:text-slate-400">Gera de novo o cronograma de {edital.concurso.inicioCronograma.split('-').reverse().join('/')} a {edital.concurso.fimCronograma.split('-').reverse().join('/')}. Dias marcados, links e anotações do cronograma atual serão perdidos.</p>
-        <Botao variante="secundario" className="mt-3 w-full" onClick={() => confirm('Gerar o cronograma de novo? Marcações, links de vídeo e anotações dos dias serão perdidos.') && (gerarPlano(), setMsg({ txt: 'Cronograma gerado de novo.' }))}>
+        <Botao variante="secundario" className="mt-3 w-full" onClick={async () => { if (await confirmar('Gerar o cronograma de novo? Marcações, links de vídeo e anotações dos dias serão perdidos.')) { gerarPlano(); setMsg({ txt: 'Cronograma gerado de novo.' }); } }}>
           Gerar cronograma novamente
         </Botao>
       </Cartao>
 
       <Cartao titulo="Zona de perigo">
-        <Botao variante="perigo" className="w-full" onClick={() => confirm('Apagar TODOS os dados deste aparelho? Faça um backup antes.') && confirm('Tem certeza? Não dá para desfazer.') && (apagarTudo(), setMsg({ txt: 'Dados apagados.' }))}>
+        <Botao variante="perigo" className="w-full" onClick={async () => { if (await confirmar('Apagar TODOS os dados deste aparelho? Faça um backup antes.', true) && await confirmar('Tem certeza? Não dá para desfazer.', true)) { apagarTudo(); setMsg({ txt: 'Dados apagados.' }); } }}>
           Apagar todos os dados
         </Botao>
       </Cartao>

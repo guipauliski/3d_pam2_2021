@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { confirmar } from '../components/Dialogo';
 import { Botao, Cartao, Rotulo, Selo, Titulo, Vazio, campo } from '../components/ui';
 import { formatarData, hoje } from '../lib/datas';
 import type { Noticia } from '../lib/types';
@@ -76,7 +77,7 @@ export default function Atualidades() {
                   <p className="text-xs text-slate-500">{formatarData(n.data, false)}</p>
                   <p className="font-semibold">{n.tema}</p>
                 </div>
-                <button className="text-sm text-slate-400" aria-label="Excluir" onClick={() => confirm('Excluir esta notícia?') && remover(n.id)}>✕</button>
+                <button className="text-sm text-slate-400" aria-label="Excluir" onClick={async () => { if (await confirmar('Excluir esta notícia?', true)) remover(n.id); }}>✕</button>
               </div>
               <p className="texto-pre mt-1 text-sm">{n.resumo}</p>
               {n.fonte && <p className="mt-1 break-all text-xs text-slate-500">Fonte: {/^https?:/.test(n.fonte) ? <a className="underline" href={n.fonte} target="_blank" rel="noreferrer">{n.fonte}</a> : n.fonte}</p>}

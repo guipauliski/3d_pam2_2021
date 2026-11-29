@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { confirmar } from '../components/Dialogo';
 import { Link, useParams } from 'react-router-dom';
 import { SessaoItem } from '../components/SessaoItem';
 import { Botao, Cartao, Selo, Titulo, campo } from '../components/ui';
@@ -25,8 +26,8 @@ function ConteudoDia({ data }: { data: string }) {
   if (!dia) return <div><Titulo voltar="/cronograma">Dia não encontrado</Titulo></div>;
   const r = ROTULO_DIA[dia.tipo];
 
-  const onAdiar = () => {
-    if (!confirm('Adiar este dia? O conteúdo dele e dos próximos dias de estudo anda uma posição para frente (revisões e simulados não mudam). O último conteúdo antes da reta final é descartado.')) return;
+  const onAdiar = async () => {
+    if (!await confirmar('Adiar este dia? O conteúdo dele e dos próximos dias de estudo anda uma posição para frente (revisões e simulados não mudam). O último conteúdo antes da reta final é descartado.')) return;
     const desc = adiar(dia.data);
     setMsg(desc ? `Remanejado. Conteúdo descartado do fim do período regular: "${desc}".` : 'Remanejado.');
   };

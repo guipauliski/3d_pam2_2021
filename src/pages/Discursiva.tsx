@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { confirmar } from '../components/Dialogo';
 import { Botao, Cartao, Selo, Titulo, Vazio, campo, cx } from '../components/ui';
 import dados from '../data/discursiva.json';
 import { formatarData, formatarDuracao, hoje } from '../lib/datas';
@@ -151,7 +152,7 @@ export default function Discursiva() {
                 </button>
                 <span className="flex shrink-0 items-center gap-2">
                   <Selo tom={r.nota >= META ? 'verde' : 'amarelo'}>{r.nota.toFixed(1)}</Selo>
-                  <button className="text-slate-400" aria-label="Excluir" onClick={() => confirm('Excluir esta resposta?') && remover(r.id)}>✕</button>
+                  <button className="text-slate-400" aria-label="Excluir" onClick={async () => { if (await confirmar('Excluir esta resposta?', true)) remover(r.id); }}>✕</button>
                 </span>
               </li>
             ))}

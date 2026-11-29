@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { Dialogos } from './components/Dialogo';
 import { Layout } from './components/Layout';
 import Atualidades from './pages/Atualidades';
 import Config from './pages/Config';
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="/mais" element={<Mais />} />
         <Route path="*" element={<Painel />} />
       </Routes>
+      <Dialogos />
     </Layout>
   );
 }

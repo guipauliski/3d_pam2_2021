@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { avisar, confirmar } from '../components/Dialogo';
 import { Link, useNavigate } from 'react-router-dom';
 import { Botao, Cartao, Rotulo, Selo, Titulo, Vazio, campo } from '../components/ui';
 import { formatarCurta, hoje } from '../lib/datas';
@@ -29,17 +30,17 @@ export default function Simulados() {
   const [materiaMini, setMateriaMini] = useState('');
   const [qtdMini, setQtdMini] = useState(10);
 
-  const comecar = (sim: SimuladoEmAndamento) => {
-    if (atual && !confirm('Há um simulado em andamento. Descartar e começar outro?')) return;
+  const comecar = async (sim: SimuladoEmAndamento) => {
+    if (atual && !await confirmar('Há um simulado em andamento. Descartar e começar outro?')) return;
     iniciarSimulado(sim);
     navegar('/simulados/executar');
   };
 
-  const completo = () => {
+  const completo = async () => {
     const m = montarSimulado(banco, COMPOSICAO_OFICIAL);
     const faltas = Object.entries(m.faltando);
-    if (!m.ids.length) return alert('O banco ainda não tem questões suficientes. Importe questões em Configurações.');
-    if (faltas.length && !confirm(`O banco não tem questões suficientes para a prova completa (faltam: ${faltas.map(([g, n]) => `${g} ${n}`).join(', ')}). Fazer com ${m.ids.length} questões?`)) return;
+    if (!m.ids.length) return void avisar('O banco ainda não tem questões suficientes. Importe questões em Configurações.');
+    if (faltas.length && !await confirmar(`O banco não tem questões suficientes para a prova completa (faltam: ${faltas.map(([g, n]) => `${g} ${n}`).join(', ')}). Fazer com ${m.ids.length} questões?`)) return;
     comecar({
       id: novoId(), tipo: 'completo', nome: `Simulado completo ${formatarCurta(hoje())}`, questoes: m.ids, respostas: {},
       inicio: Date.now(), duracaoMaxSeg: (reservarDiscursiva ? 3.5 : 5) * 3600, atual: 0
@@ -48,7 +49,7 @@ export default function Simulados() {
 
   const mini = (nome: string, comp: Partial<Record<GrupoSimuladoId, number>>) => {
     const m = montarSimulado(banco, comp);
-    if (!m.ids.length) return alert('Não há questões desse bloco no banco ainda.');
+    if (!m.ids.length) return void avisar('Não há questões desse bloco no banco ainda.');
     comecar({
       id: novoId(), tipo: 'mini', nome: `${nome} · ${formatarCurta(hoje())}`, questoes: m.ids, respostas: {},
       inicio: Date.now(), duracaoMaxSeg: m.ids.length * 3 * 60, atual: 0
@@ -57,7 +58,7 @@ export default function Simulados() {
 
   const miniMateria = () => {
     const ids = embaralhar(banco.filter((q) => q.materia === materiaMini).map((q) => q.id)).slice(0, qtdMini);
-    if (!ids.length) return alert('Não há questões dessa matéria no banco.');
+    if (!ids.length) return void avisar('Não há questões dessa matéria no banco.');
     const nome = edital.materias.find((m) => m.id === materiaMini)!.nome;
     comecar({ id: novoId(), tipo: 'mini', nome: `${nome} · ${formatarCurta(hoje())}`, questoes: ids, respostas: {}, inicio: Date.now(), duracaoMaxSeg: ids.length * 180, atual: 0 });
   };
@@ -74,7 +75,7 @@ export default function Simulados() {
           <p className="text-sm text-slate-600 dark:text-slate-400">{Object.values(atual.respostas).filter(Boolean).length}/{atual.questoes.length} respondidas</p>
           <div className="mt-3 flex gap-2">
             <Botao className="flex-1" onClick={() => navegar('/simulados/executar')}>Continuar</Botao>
-            <Botao variante="secundario" onClick={() => confirm('Descartar o simulado em andamento?') && descartar()}>Descartar</Botao>
+            <Botao variante="secundario" onClick={async () => { if (await confirmar('Descartar o simulado em andamento?', true)) descartar(); }}>Descartar</Botao>
           </div>
         </Cartao>
       )}

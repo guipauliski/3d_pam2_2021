@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 html { -webkit-tap-highlight-color: transparent; }
-body { font-size: 16px; line-height: 1.5; }
+body { font-size: 16px; line-height: 1.5; background: #f8fafc; color: #0f172a; }
+html.dark body { background: #020617; color: #f1f5f9; }
+html.dark { color-scheme: dark; }
 /* Texto de lei e explicações: quebra linhas preservadas */
 .texto-pre { white-space: pre-wrap; word-break: break-word; }

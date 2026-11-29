@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { confirmar } from '../components/Dialogo';
 import { Link } from 'react-router-dom';
 import { CabecalhoQuestao, Explicacao } from '../components/QuestaoCard';
 import { Abas, Botao, Cartao, LinkBotao, Rotulo, Selo, Titulo, Vazio, campo, cx } from '../components/ui';
@@ -105,7 +106,7 @@ function Cartoes() {
               <p className="line-clamp-2 font-medium">{c.frente}</p>
               <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
                 <span>Próxima: {formatarCurta(c.proxima)} · intervalo {c.intervalo}d · EF {c.ef.toFixed(2)}</span>
-                <button className="text-red-600" onClick={() => confirm('Excluir este cartão?') && remover(c.id)}>Excluir</button>
+                <button className="text-red-600" onClick={async () => { if (await confirmar('Excluir este cartão?', true)) remover(c.id); }}>Excluir</button>
               </div>
             </li>
           ))}

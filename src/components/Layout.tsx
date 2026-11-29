@@ -6,7 +6,10 @@ export type Tema = 'claro' | 'escuro' | 'sistema';
 
 export function aplicarTema(t: Tema) {
   try { localStorage.setItem('oj-tema', t); } catch { /* sem armazenamento */ }
-  const escuro = t === 'escuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+  // No claude.ai, o tema escolhido no app chega como data-theme no <html>.
+  const host = document.documentElement.getAttribute('data-theme');
+  const sistemaEscuro = host ? host === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const escuro = t === 'escuro' || (t === 'sistema' && sistemaEscuro);
   document.documentElement.classList.toggle('dark', escuro);
 }
 

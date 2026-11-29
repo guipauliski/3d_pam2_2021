@@ -1,8 +1,8 @@
 // Estado global da plataforma, salvo automaticamente no IndexedDB do aparelho (via idb-keyval).
-import { del, get, set } from 'idb-keyval';
 import { useMemo } from 'react';
 import { create } from 'zustand';
-import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { armazenamento } from './nuvem';
 import exemplos from '../data/questoes-exemplo.json';
 import { adiarDia, gerarCronograma } from '../lib/cronograma';
 import { hoje } from '../lib/datas';
@@ -79,19 +79,6 @@ function dadosIniciais(): Dados {
     tentativas: {}, simulados: [], redacoes: [], flashcards: [], noticias: [], notasTopico: {}, diasEstudados: []
   };
 }
-
-// Adaptador IndexedDB para o persist do Zustand. Se o IndexedDB falhar (modo privado), cai para localStorage.
-const armazenamento: StateStorage = {
-  getItem: async (k) => {
-    try { return (await get(k)) ?? null; } catch { try { return localStorage.getItem(k); } catch { return null; } }
-  },
-  setItem: async (k, v) => {
-    try { await set(k, v); } catch { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } }
-  },
-  removeItem: async (k) => {
-    try { await del(k); } catch { try { localStorage.removeItem(k); } catch { /* ignore */ } }
-  }
-};
 
 function comEstudo(dias: string[]): string[] {
   const h = hoje();

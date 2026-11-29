@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { avisar, confirmar } from '../components/Dialogo';
 import { useNavigate } from 'react-router-dom';
 import { CabecalhoQuestao } from '../components/QuestaoCard';
 import { Botao, Cartao, Titulo, cx } from '../components/ui';
@@ -42,8 +43,8 @@ export default function SimuladoExecucao() {
 
   useEffect(() => {
     if (sim && restante === 0) {
-      alert('Tempo esgotado! O simulado será corrigido.');
       encerrar();
+      void avisar('Tempo esgotado! O simulado foi corrigido.');
     }
   }, [restante, sim, encerrar]);
 
@@ -109,7 +110,7 @@ export default function SimuladoExecucao() {
         <Botao variante="secundario" disabled={i >= questoes.length - 1} onClick={() => atualizar({ atual: i + 1 })}>Próxima →</Botao>
       </div>
       <Botao variante="sucesso" className="w-full"
-        onClick={() => confirm(`Finalizar e corrigir? ${questoes.length - respondidas} questão(ões) em branco.`) && encerrar()}>
+        onClick={async () => { if (await confirmar(`Finalizar e corrigir? ${questoes.length - respondidas} questão(ões) em branco.`)) encerrar(); }}>
         Finalizar e corrigir
       </Botao>
     </div>
