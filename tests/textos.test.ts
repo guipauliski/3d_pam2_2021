@@ -26,3 +26,24 @@ describe('texto dos artigos', () => {
     expect(textoCorrido(T['cp:2'])).toMatch(/^Art\. 2º[\s\S]*Parágrafo único/);
   });
 });
+
+describe('checklist VUNESP com texto de lei', () => {
+  it('todo artigo citado no checklist existe nos textos embutidos', async () => {
+    const { CHECKLIST_VUNESP, artigosDaFaixa } = await import('../src/lib/checklist');
+    const textos = (await import('../src/data/textos-lei.json')).default as Record<string, unknown>;
+    const faltando: string[] = [];
+    for (const g of CHECKLIST_VUNESP) for (const i of g.itens) {
+      const ids = i.faixa ? [...artigosDaFaixa(i.faixa).cairam, ...artigosDaFaixa(i.faixa).outros] : i.arts ?? [];
+      for (const id of ids) if (!textos[id]) faltando.push(`${i.id} → ${id}`);
+    }
+    expect(faltando).toEqual([]);
+  });
+  it('todo item tem texto embutido (nenhum depende do Planalto)', async () => {
+    const { CHECKLIST_VUNESP, artigosDaFaixa } = await import('../src/lib/checklist');
+    const sem = CHECKLIST_VUNESP.flatMap((g) => g.itens).filter((i) => {
+      if (i.faixa) { const a = artigosDaFaixa(i.faixa); return a.cairam.length + a.outros.length === 0; }
+      return !i.arts?.length;
+    }).map((i) => i.id);
+    expect(sem).toEqual([]);
+  });
+});

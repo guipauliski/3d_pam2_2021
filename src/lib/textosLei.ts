@@ -31,6 +31,6 @@ export function textoCorrido(a: TextoArtigo): string {
 
 /** Rótulo do começo do parágrafo para pôr em negrito: "Art. 5º", "§ 1º", "Parágrafo único", "I -", "a)". */
 export function separarRotulo(t: string): [string, string] {
-  const m = t.match(/^(Art\.\s*[\d.]+\s*[ºo°]?(?:-[A-Z])?\s*[-–.]?|§+\s*\d+\s*[ºo°]?(?:-[A-Z])?\s*[-–.]?|Parágrafo único\s*[-–.]?|[IVXLC]+\s*[-–]|[a-z]\))\s*/);
+  const m = t.match(/^((?:Art\.|Artigo)\s*[\d.]+\s*[ºo°]?(?:-[A-Z])?\s*[-–.]?|§+\s*\d+\s*[ºo°]?(?:-[A-Z])?\s*[-–.]?|Parágrafo único\s*[-–.]?|[IVXLC]+\s*[-–]|[a-z]\))\s*/);
   return m ? [m[0], t.slice(m[0].length)] : ['', t];
 }
