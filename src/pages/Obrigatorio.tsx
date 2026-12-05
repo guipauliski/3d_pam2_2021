@@ -90,9 +90,9 @@ export default function Obrigatorio() {
           <Cartao key={f.id}>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold leading-snug">{nomeCurto(f)}</span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex shrink-0 items-center gap-1.5">
                 <ChipFaixa f={f} />
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{Math.round(itens[0].chance * 100)}% de chance</span>
+                <span className="whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">{Math.round(itens[0].chance * 100)}% de chance</span>
               </span>
             </div>
             <ul className="space-y-1.5">
@@ -115,13 +115,18 @@ function ItemConteudo({ c }: { c: ConteudoPrioritario }) {
 
   return (
     <li className="rounded-xl border border-slate-200 dark:border-slate-800">
-      <button className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-1.5 text-left" onClick={() => setAberto(!aberto)} aria-expanded={aberto}>
-        <span className="min-w-0">
-          <span className="font-medium">{rotuloDispositivo(c.d.id)}</span>{' '}<SeloCaiu id={c.d.id} />
-          {c.checklist && <span className="ml-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">✅ checklist</span>}
+      <button className="flex min-h-[48px] w-full items-start justify-between gap-2 px-3 py-2.5 text-left" onClick={() => setAberto(!aberto)} aria-expanded={aberto}>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">{rotuloDispositivo(c.d.id)}</span>
           {texto?.rub && <span className="block truncate text-xs text-slate-500">{texto.rub}</span>}
+          {(c.anos || c.checklist) && (
+            <span className="mt-1 flex flex-wrap gap-1">
+              <SeloCaiu id={c.d.id} />
+              {c.checklist && <span className="inline-flex whitespace-nowrap rounded-md bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">✓ checklist</span>}
+            </span>
+          )}
         </span>
-        <span className={cx('shrink-0 rounded-full px-2 py-0.5 text-xs', status.cls)}>{status.rotulo}</span>
+        <span className={cx('mt-0.5 shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold leading-none', status.cls)}>{status.rotulo}</span>
       </button>
       {aberto && (
         <div className="space-y-3 border-t border-slate-200 p-3 dark:border-slate-800">

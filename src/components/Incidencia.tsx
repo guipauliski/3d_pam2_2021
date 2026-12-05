@@ -19,7 +19,7 @@ export function SeloCaiu({ id }: { id: string }) {
   if (!r) return null;
   const dois = r === 'Caiu nos dois';
   return (
-    <span className={cx('inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold',
+    <span className={cx('inline-flex items-center whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none',
       dois ? 'bg-red-600 text-white' : 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-200')}>
       {r}
     </span>
@@ -29,9 +29,9 @@ export function SeloCaiu({ id }: { id: string }) {
 export function ChipFaixa({ f }: { f: FaixaIncidencia }) {
   const t = totalFaixa(f);
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium', COR_CALOR[nivelCalor(t)])}
+    <span className={cx('inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none', COR_CALOR[nivelCalor(t)])}
       title={`${f.nome}: ${f.incidencia['2023']} questão(ões) em 2023 e ${f.incidencia['2024']} em 2024`}>
-      🔥 {t ? `${t} q. em 2023/24` : 'não caiu'}
+      🔥 {t ? `${t} ${t === 1 ? 'questão' : 'questões'}` : 'não caiu'}
     </span>
   );
 }

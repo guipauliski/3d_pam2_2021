@@ -74,16 +74,22 @@ export default function LeiDetalhe() {
           <section key={t.id} id={t.id} className="scroll-mt-4">
             <Cartao>
               <button className="flex w-full items-start justify-between gap-3 text-left" onClick={() => alternar(t.id)} aria-expanded={aberto}>
-                <span>
+                <span className="min-w-0 flex-1">
                   <span className="block font-semibold leading-snug">{t.nome} {t.prioridade && <Selo tom="amarelo">prioridade</Selo>}</span>
                   <span className="mt-0.5 block text-xs text-slate-500">{resumoArtigos(t)} · {lidos}/{ds.length} lidos</span>
                   {faixas.length > 0 && (
-                    <span className="mt-1 flex flex-wrap gap-1">
-                      {faixas.map((f) => <span key={f.id} className="inline-flex items-center gap-1 text-[11px] text-slate-500">{faixas.length > 1 && nomeCurto(f)} <ChipFaixa f={f} /></span>)}
-                    </span>
+                    faixas.length === 1 ? <span className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500"><ChipFaixa f={faixas[0]} /> em 2023/24</span> : (
+                      <span className="mt-2 block divide-y divide-slate-100 rounded-lg bg-slate-50 px-2 dark:divide-slate-800 dark:bg-slate-800/40">
+                        {faixas.map((f) => (
+                          <span key={f.id} className="flex items-center justify-between gap-2 py-1.5 text-xs text-slate-600 dark:text-slate-400">
+                            <span className="min-w-0">{nomeCurto(f)}</span><ChipFaixa f={f} />
+                          </span>
+                        ))}
+                      </span>
+                    )
                   )}
                 </span>
-                <span className="text-slate-400">{aberto ? '▲' : '▼'}</span>
+                <span className="shrink-0 pt-0.5 text-slate-400">{aberto ? '▲' : '▼'}</span>
               </button>
               {(aberto || soCairam) && (<div className="mt-3">
               {visiveis.length ? (
@@ -127,18 +133,25 @@ function ArtigoItem({ d, sigla, materia, abertoInicial, texto: oficial, carregan
 
   return (
     <li className="rounded-xl border border-slate-200 dark:border-slate-800">
-      <button className="flex min-h-[48px] w-full items-center justify-between gap-2 px-3 text-left" onClick={() => setAberto(!aberto)}>
-        <span className="font-medium">
-          {d.rotulo} {d.extra && <span className="text-xs font-normal text-slate-500">(adicionado por você)</span>}
-          {estado?.texto?.trim() && <span className="ml-1 text-xs text-emerald-600" title="você tem anotações neste artigo">✎</span>}
-          {' '}<SeloCaiu id={d.id} />
-          {(nivelPorArtigo.get(d.id) ?? 0) >= 2 && (
-            <span className={cx('ml-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold', nivelInfo(nivelPorArtigo.get(d.id)!).cls)}>
-              {nivelInfo(nivelPorArtigo.get(d.id)!).rotulo}
+      <button className="flex min-h-[48px] w-full items-start justify-between gap-2 px-3 py-2.5 text-left" onClick={() => setAberto(!aberto)} aria-expanded={aberto}>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline gap-1.5 font-semibold">
+            {d.rotulo}
+            {d.extra && <span className="text-xs font-normal text-slate-500">(adicionado por você)</span>}
+            {estado?.texto?.trim() && <span className="text-xs text-emerald-600" title="você tem anotações neste artigo">✎</span>}
+          </span>
+          {(jaCaiu(d.id) || (nivelPorArtigo.get(d.id) ?? 0) >= 2) && (
+            <span className="mt-1 flex flex-wrap gap-1">
+              {(nivelPorArtigo.get(d.id) ?? 0) >= 2 && (
+                <span className={cx('inline-flex whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none', nivelInfo(nivelPorArtigo.get(d.id)!).cls)}>
+                  {nivelInfo(nivelPorArtigo.get(d.id)!).rotulo}
+                </span>
+              )}
+              <SeloCaiu id={d.id} />
             </span>
           )}
         </span>
-        <span className={cx('rounded-full px-2 py-0.5 text-xs', atual.cls)}>{atual.rotulo}</span>
+        <span className={cx('mt-0.5 shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold leading-none', atual.cls)}>{atual.rotulo}</span>
       </button>
       {oficial && (
         <div className="border-t border-slate-100 px-3 pb-3 pt-2 dark:border-slate-800">
