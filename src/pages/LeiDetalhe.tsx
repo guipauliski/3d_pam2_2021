@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { ChipFaixa, SeloCaiu } from '../components/Incidencia';
 import { Botao, Cartao, Selo, Titulo, campo, cx } from '../components/ui';
 import { dispositivosDoTopico, edital, leiPorId, resumoArtigos } from '../lib/edital';
+import { faixasDoTopico, jaCaiu, nomeCurto } from '../lib/incidencia';
 import type { Dispositivo, StatusArtigo } from '../lib/types';
 import { useStore } from '../store/store';
 
@@ -19,6 +21,7 @@ export default function LeiDetalhe() {
   const extras = useStore((s) => s.extras);
   const artigos = useStore((s) => s.artigos);
   const [filtro, setFiltro] = useState<StatusArtigo | 'todos'>('todos');
+  const [soCairam, setSoCairam] = useState(params.get('caiu') === '1');
   const alvo = params.get('topico');
   const [abertos, setAbertos] = useState<Set<string>>(() => new Set(alvo ? [alvo] : []));
   const alternar = (id: string) => setAbertos((a) => { const n = new Set(a); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -51,10 +54,16 @@ export default function LeiDetalhe() {
           </button>
         ))}
       </div>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" className="h-5 w-5" checked={soCairam} onChange={(e) => setSoCairam(e.target.checked)} />
+        Só artigos que já caíram (2023/2024)
+      </label>
 
       {topicos.map((t) => {
         const ds = [...dispositivosDoTopico(t), ...extras.filter((e) => e.topico === t.id)];
-        const visiveis = ds.filter((d) => filtro === 'todos' || (artigos[d.id]?.status ?? 'nao_lido') === filtro);
+        const visiveis = ds.filter((d) => (filtro === 'todos' || (artigos[d.id]?.status ?? 'nao_lido') === filtro) && (!soCairam || jaCaiu(d.id)));
+        if (soCairam && !visiveis.length) return null;
+        const faixas = faixasDoTopico(t.id);
         const lidos = ds.filter((d) => (artigos[d.id]?.status ?? 'nao_lido') !== 'nao_lido').length;
         const aberto = abertos.has(t.id) || topicos.length === 1;
         return (
@@ -64,16 +73,21 @@ export default function LeiDetalhe() {
                 <span>
                   <span className="block font-semibold leading-snug">{t.nome} {t.prioridade && <Selo tom="amarelo">prioridade</Selo>}</span>
                   <span className="mt-0.5 block text-xs text-slate-500">{resumoArtigos(t)} · {lidos}/{ds.length} lidos</span>
+                  {faixas.length > 0 && (
+                    <span className="mt-1 flex flex-wrap gap-1">
+                      {faixas.map((f) => <span key={f.id} className="inline-flex items-center gap-1 text-[11px] text-slate-500">{faixas.length > 1 && nomeCurto(f)} <ChipFaixa f={f} /></span>)}
+                    </span>
+                  )}
                 </span>
                 <span className="text-slate-400">{aberto ? '▲' : '▼'}</span>
               </button>
-              {aberto && (<div className="mt-3">
+              {(aberto || soCairam) && (<div className="mt-3">
               {visiveis.length ? (
                 <ul className="space-y-2">
                   {visiveis.map((d) => <ArtigoItem key={d.id} d={d} sigla={lei.sigla} materia={lei.materia} abertoInicial={alvo === t.id && ds.length <= 3} />)}
                 </ul>
               ) : (
-                <p className="text-sm text-slate-500">Nenhum artigo com esse status.</p>
+                <p className="text-sm text-slate-500">Nenhum artigo com esse filtro.</p>
               )}
               <RodapeTopico topico={t.id} lei={lei.id} />
               </div>)}
@@ -109,6 +123,7 @@ function ArtigoItem({ d, sigla, materia, abertoInicial }: { d: Dispositivo; sigl
         <span className="font-medium">
           {d.rotulo} {d.extra && <span className="text-xs font-normal text-slate-500">(adicionado por você)</span>}
           {estado?.texto?.trim() && <span className="ml-1 text-xs text-emerald-600" title="texto oficial colado">●</span>}
+          {' '}<SeloCaiu id={d.id} />
         </span>
         <span className={cx('rounded-full px-2 py-0.5 text-xs', atual.cls)}>{atual.rotulo}</span>
       </button>

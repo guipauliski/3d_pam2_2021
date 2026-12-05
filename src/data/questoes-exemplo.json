@@ -1,6 +1,7 @@
 [
   {
     "id": "ex-cpc-212",
+    "tipo": "lei_seca", "armadilha": "prazo",
     "bloco": "II", "materia": "processo_civil", "topico": "cpc-10", "dispositivos": ["cpc:212"],
     "enunciado": "De acordo com o Código de Processo Civil, os atos processuais serão realizados em dias úteis,",
     "alternativas": {
@@ -24,6 +25,7 @@
   },
   {
     "id": "ex-cpc-252",
+    "tipo": "lei_seca", "armadilha": "outra",
     "bloco": "II", "materia": "processo_civil", "topico": "cpc-13", "dispositivos": ["cpc:252"],
     "enunciado": "Nos termos do Código de Processo Civil, quando, por 2 (duas) vezes, o oficial de justiça houver procurado o citando em seu domicílio ou residência sem o encontrar, deverá, havendo suspeita de ocultação,",
     "alternativas": {
@@ -47,6 +49,7 @@
   },
   {
     "id": "ex-cpc-846",
+    "tipo": "caso", "armadilha": "troca_titular",
     "bloco": "II", "materia": "processo_civil", "topico": "cpc-20", "dispositivos": ["cpc:846"],
     "enunciado": "Durante o cumprimento de mandado de penhora, o executado fecha as portas da casa a fim de obstar a penhora dos bens. Nessa situação, conforme o CPC, o oficial de justiça",
     "alternativas": {
@@ -70,6 +73,7 @@
   },
   {
     "id": "ex-cpc-154",
+    "tipo": "lei_seca", "armadilha": "lista_fechada",
     "bloco": "II", "materia": "processo_civil", "topico": "cpc-08", "dispositivos": ["cpc:154", "cpc:152"],
     "enunciado": "Nos termos do Código de Processo Civil, incumbe ao oficial de justiça, entre outras atribuições,",
     "alternativas": {
@@ -93,6 +97,7 @@
   },
   {
     "id": "ex-cpc-219",
+    "tipo": "lei_seca", "armadilha": "prazo",
     "bloco": "II", "materia": "processo_civil", "topico": "cpc-11", "dispositivos": ["cpc:218", "cpc:219"],
     "enunciado": "Acerca dos prazos processuais no Código de Processo Civil, é correto afirmar que, na contagem de prazo em dias, estabelecido por lei ou pelo juiz,",
     "alternativas": {
@@ -116,6 +121,7 @@
   },
   {
     "id": "ex-cpp-362",
+    "tipo": "lei_seca", "armadilha": "instituto_vizinho",
     "bloco": "II", "materia": "processo_penal", "topico": "cpp-08", "dispositivos": ["cpp:351", "cpp:361", "cpp:362"],
     "enunciado": "Segundo o Código de Processo Penal, verificando que o réu se oculta para não ser citado, o oficial de justiça",
     "alternativas": {
@@ -139,6 +145,7 @@
   },
   {
     "id": "ex-cp-327",
+    "tipo": "lei_seca", "armadilha": "outra",
     "bloco": "II", "materia": "penal", "topico": "cp-08", "dispositivos": ["cp:327"],
     "enunciado": "Para os efeitos penais, nos termos do Código Penal, considera-se funcionário público quem",
     "alternativas": {
@@ -162,6 +169,7 @@
   },
   {
     "id": "ex-cp-330",
+    "tipo": "caso", "armadilha": "instituto_vizinho",
     "bloco": "II", "materia": "penal", "topico": "cp-09", "dispositivos": ["cp:329", "cp:330", "cp:331", "cp:319", "cp:345"],
     "enunciado": "Durante o cumprimento de um mandado, o destinatário, sem empregar violência ou ameaça e sem ofender o servidor, simplesmente se recusa a cumprir a ordem legal transmitida pelo oficial de justiça. Em tese, a conduta descrita amolda-se ao crime de",
     "alternativas": {
@@ -185,6 +193,7 @@
   },
   {
     "id": "ex-cf-5-xi",
+    "tipo": "lei_seca", "armadilha": "lista_fechada",
     "bloco": "II", "materia": "constitucional", "topico": "cf-02", "dispositivos": ["cf:5"],
     "enunciado": "Nos termos da Constituição Federal, a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo",
     "alternativas": {
@@ -208,6 +217,7 @@
   },
   {
     "id": "ex-cc-71",
+    "tipo": "lei_seca", "armadilha": "outra",
     "bloco": "II", "materia": "civil", "topico": "cc-03", "dispositivos": ["cc:70", "cc:71", "cc:72", "cc:73"],
     "enunciado": "De acordo com o Código Civil, se a pessoa natural tiver diversas residências, onde, alternadamente, viva,",
     "alternativas": {
@@ -231,6 +241,7 @@
   },
   {
     "id": "ex-epd-2",
+    "tipo": "conceito", "armadilha": "outra",
     "bloco": "III", "materia": "atualidades", "topico": "epd-01", "dispositivos": ["epd:2"],
     "enunciado": "Conforme o Estatuto da Pessoa com Deficiência (Lei nº 13.146/2015), considera-se pessoa com deficiência aquela que tem impedimento",
     "alternativas": {

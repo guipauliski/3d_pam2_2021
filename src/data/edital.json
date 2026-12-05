@@ -12,9 +12,15 @@
     "validade": "2 anos, prorrogável por igual período",
     "circunscricao": "49ª CJ – Sede Itapeva (10ª RAJ – Sorocaba): Apiaí, Buri, Itaberá, Itapeva, Itaporanga e Itararé – cadastro de reserva; só 8 candidatos da Lista Geral têm a discursiva corrigida.",
     "legislacaoVigenteAte": "14/10/2026",
-    "inicioCronograma": "2026-11-30",
+    "inicioCronograma": "2026-12-05",
     "fimCronograma": "2027-03-13",
-    "minutosPorDia": 120
+    "minutosPorDia": 120,
+    "minhaCJ": {
+      "nome": "49ª CJ – Itapeva (10ª RAJ)",
+      "situacao": "Cadastro de reserva",
+      "barreiraDiscursiva": 8,
+      "resumo": "Só as 8 primeiras discursivas da CJ são corrigidas (cláusula de barreira): quem decide é a classificação na prova objetiva."
+    }
   },
   "blocos": [
     {
@@ -163,7 +169,7 @@
       "bloco": "III",
       "nome": "Atualidades + Estatuto da Pessoa com Deficiência",
       "cor": "lime",
-      "pesoEstudo": 3
+      "pesoEstudo": 5
     },
     {
       "id": "matematica",
@@ -503,7 +509,9 @@
       "nome": "Ação penal",
       "lei": "cpp",
       "arts": [
-        "24-42"
+        "24-28",
+        "28-A",
+        "29-42"
       ]
     },
     {
@@ -1203,7 +1211,8 @@
       "lei": "epd",
       "arts": [
         "1-13"
-      ]
+      ],
+      "prioridade": true
     },
     {
       "id": "epd-02",
@@ -1212,7 +1221,8 @@
       "lei": "epd",
       "arts": [
         "34-38"
-      ]
+      ],
+      "prioridade": true
     },
     {
       "id": "epd-03",
@@ -1221,7 +1231,8 @@
       "lei": "epd",
       "arts": [
         "79-87"
-      ]
+      ],
+      "prioridade": true
     },
     {
       "id": "mat-01",
@@ -1291,7 +1302,8 @@
     {
       "id": "inf-02",
       "materia": "informatica",
-      "nome": "Microsoft 365, OneDrive e correio eletrônico"
+      "nome": "Microsoft 365: OneDrive (salvar, sincronizar e compartilhar) e correio eletrônico",
+      "prioridade": true
     },
     {
       "id": "inf-03",
@@ -1316,12 +1328,1775 @@
     {
       "id": "inf-07",
       "materia": "informatica",
-      "nome": "Teams: chats, chamadas, grupos, reuniões, gravação e integração com o Office"
+      "nome": "Microsoft 365: Teams (chats, chamadas, grupos, reuniões, gravação e integração com o Office)",
+      "prioridade": true
     },
     {
       "id": "inf-08",
       "materia": "informatica",
       "nome": "Internet: URL, links, sites, busca e impressão"
+    }
+  ],
+  "incidenciaMaterias": [
+    {
+      "id": "penal",
+      "nome": "Direito Penal",
+      "materias": [
+        "penal"
+      ],
+      "2023": 9,
+      "2024": 9,
+      "projecao2026": 6
+    },
+    {
+      "id": "processo_penal",
+      "nome": "Direito Processual Penal",
+      "materias": [
+        "processo_penal"
+      ],
+      "2023": 9,
+      "2024": 9,
+      "projecao2026": 6
+    },
+    {
+      "id": "processo_civil",
+      "nome": "Direito Processual Civil",
+      "materias": [
+        "processo_civil"
+      ],
+      "2023": 8,
+      "2024": 8,
+      "projecao2026": 6
+    },
+    {
+      "id": "constitucional",
+      "nome": "Direito Constitucional",
+      "materias": [
+        "constitucional"
+      ],
+      "2023": 8,
+      "2024": 8,
+      "projecao2026": 5
+    },
+    {
+      "id": "administrativo",
+      "nome": "Direito Administrativo",
+      "materias": [
+        "administrativo"
+      ],
+      "2023": 8,
+      "2024": 8,
+      "projecao2026": 5
+    },
+    {
+      "id": "civil",
+      "nome": "Direito Civil",
+      "materias": [
+        "civil"
+      ],
+      "2023": 8,
+      "2024": 8,
+      "projecao2026": 6
+    },
+    {
+      "id": "leg_especial",
+      "nome": "Legislação Especial + NSCGJ",
+      "materias": [
+        "leg_especial",
+        "nscgj"
+      ],
+      "2023": 8,
+      "2024": 8,
+      "projecao2026": 6
+    }
+  ],
+  "faixasBlocoII": [
+    {
+      "id": "pen-1",
+      "materia": "penal",
+      "nome": "Lei penal no tempo e no espaço (arts. 1º a 12)",
+      "intervalos": [
+        "cp:1-12"
+      ],
+      "topicos": [
+        "cp-01"
+      ],
+      "incidencia": {
+        "2023": 2,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:8",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cp:10",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cp:11",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cp:2",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cp:12",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-2",
+      "materia": "penal",
+      "nome": "Ação penal (arts. 100 a 106)",
+      "intervalos": [
+        "cp:100-106"
+      ],
+      "topicos": [
+        "cp-02"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:100",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          },
+          {
+            "id": "cp:104",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 100, § 3º · 2024: art. 100, § 2º, e art. 104"
+      }
+    },
+    {
+      "id": "pen-3",
+      "materia": "penal",
+      "nome": "Extinção da punibilidade e prescrição (arts. 107 a 120)",
+      "intervalos": [
+        "cp:107-120"
+      ],
+      "topicos": [
+        "cp-02"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:109",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          },
+          {
+            "id": "cp:115",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 109, parágrafo único"
+      }
+    },
+    {
+      "id": "pen-4",
+      "materia": "penal",
+      "nome": "Homicídio (art. 121)",
+      "intervalos": [
+        "cp:121"
+      ],
+      "topicos": [
+        "cp-04"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:121",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: § 2º-B · 2024: § 5º"
+      }
+    },
+    {
+      "id": "pen-5",
+      "materia": "penal",
+      "nome": "Lesão corporal (art. 129)",
+      "intervalos": [
+        "cp:129"
+      ],
+      "topicos": [
+        "cp-04"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:129",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: § 1º · 2024: lesões recíprocas"
+      }
+    },
+    {
+      "id": "pen-6",
+      "materia": "penal",
+      "nome": "Violação de domicílio (art. 150)",
+      "intervalos": [
+        "cp:150"
+      ],
+      "topicos": [
+        "cp-04"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:150",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-7",
+      "materia": "penal",
+      "nome": "Falsidades (arts. 293 a 311-A)",
+      "intervalos": [
+        "cp:293-311"
+      ],
+      "topicos": [
+        "cp-05"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:296",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cp:308",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 296, § 2º"
+      }
+    },
+    {
+      "id": "pen-8",
+      "materia": "penal",
+      "nome": "Crimes contra a Administração Pública (arts. 312 a 337)",
+      "intervalos": [
+        "cp:312-337"
+      ],
+      "topicos": [
+        "cp-07",
+        "cp-08",
+        "cp-09",
+        "cp-10"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:312",
+            "anos": [
+              "2023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-9",
+      "materia": "penal",
+      "nome": "Crimes contra a administração da justiça (arts. 339 a 359)",
+      "intervalos": [
+        "cp:339-359"
+      ],
+      "topicos": [
+        "cp-10"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cp:339",
+            "anos": [
+              "2023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-1",
+      "materia": "processo_penal",
+      "nome": "Ação penal (arts. 24 a 42)",
+      "intervalos": [
+        "cpp:24-42"
+      ],
+      "topicos": [
+        "cpp-01"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:24",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpp:28-A",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:33",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-2",
+      "materia": "processo_penal",
+      "nome": "Extinção da punibilidade, ação civil e competência (arts. 61 a 74)",
+      "intervalos": [
+        "cpp:61-74"
+      ],
+      "topicos": [
+        "cpp-02"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:62",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpp:70",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-3",
+      "materia": "processo_penal",
+      "nome": "Medidas assecuratórias (arts. 125 a 131)",
+      "intervalos": [
+        "cpp:125-131"
+      ],
+      "topicos": [
+        "cpp-02"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:127",
+            "anos": [
+              "2023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-4",
+      "materia": "processo_penal",
+      "nome": "Prova e testemunhas (arts. 156, 185, 202 a 225)",
+      "intervalos": [
+        "cpp:156",
+        "cpp:185",
+        "cpp:202-225"
+      ],
+      "topicos": [
+        "cpp-04"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:202",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpp:156",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:218",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:219",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-5",
+      "materia": "processo_penal",
+      "nome": "Busca e apreensão (arts. 240 a 250)",
+      "intervalos": [
+        "cpp:240-250"
+      ],
+      "topicos": [
+        "cpp-05"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:243",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 243, § 1º"
+      }
+    },
+    {
+      "id": "pp-6",
+      "materia": "processo_penal",
+      "nome": "Prisão (arts. 283 a 303)",
+      "intervalos": [
+        "cpp:274",
+        "cpp:283-303"
+      ],
+      "topicos": [
+        "cpp-06",
+        "cpp-07"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:283",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpp:284",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-7",
+      "materia": "processo_penal",
+      "nome": "Citação e intimação (arts. 351 a 372)",
+      "intervalos": [
+        "cpp:351-372"
+      ],
+      "topicos": [
+        "cpp-08"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:362",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 362, parágrafo único"
+      }
+    },
+    {
+      "id": "pp-8",
+      "materia": "processo_penal",
+      "nome": "Procedimento e Júri (arts. 396 a 487)",
+      "intervalos": [
+        "cpp:396-487"
+      ],
+      "topicos": [
+        "cpp-09"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cpp:406",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpp:436",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:437",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:438",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:439",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:440",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:441",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:442",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:443",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:444",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:445",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:446",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpp:486",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 406, § 1º · 2024: arts. 436 a 446 (jurados) e 486"
+      }
+    },
+    {
+      "id": "pp-9",
+      "materia": "processo_penal",
+      "nome": "JECrim (Lei 9.099/1995)",
+      "intervalos": [
+        "l9099p:1-92"
+      ],
+      "topicos": [
+        "jecrim"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "l9099p:61",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "l9099p:60",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2024: art. 60, parágrafo único"
+      }
+    },
+    {
+      "id": "pp-10",
+      "materia": "processo_penal",
+      "nome": "Crimes funcionais, nulidades, apelação e habeas corpus (arts. 513 a 654)",
+      "intervalos": [
+        "cpp:513-654",
+        "cpp:762-798"
+      ],
+      "topicos": [
+        "cpp-10"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 0,
+        "dispositivosCobrados": [],
+        "observacao": "Não caiu em 2023 nem em 2024"
+      }
+    },
+    {
+      "id": "pc-1",
+      "materia": "processo_civil",
+      "nome": "Normas fundamentais e jurisdição internacional (arts. 1º a 36)",
+      "intervalos": [
+        "cpc:1-36"
+      ],
+      "topicos": [
+        "cpc-01",
+        "cpc-02"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 3,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:9",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpc:10",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpc:21",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpc:22",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpc:36",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-2",
+      "materia": "processo_civil",
+      "nome": "Competência (arts. 42 a 66)",
+      "intervalos": [
+        "cpc:42-66"
+      ],
+      "topicos": [
+        "cpc-02",
+        "cpc-04"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:43",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-2b",
+      "materia": "processo_civil",
+      "nome": "Deveres das partes, despesas, gratuidade e sucessão (arts. 77 a 112)",
+      "intervalos": [
+        "cpc:77-112"
+      ],
+      "topicos": [
+        "cpc-05",
+        "cpc-06"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 0,
+        "dispositivosCobrados": [],
+        "observacao": "Fora do Raio-X: não caiu em 2023 nem em 2024"
+      }
+    },
+    {
+      "id": "pc-3",
+      "materia": "processo_civil",
+      "nome": "Intervenção de terceiros (arts. 125 a 135)",
+      "intervalos": [
+        "cpc:125-135"
+      ],
+      "topicos": [
+        "cpc-06"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:130",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpc:131",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpc:125",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cpc:1015",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2024: art. 125 combinado com o art. 1.015"
+      }
+    },
+    {
+      "id": "pc-4",
+      "materia": "processo_civil",
+      "nome": "Auxiliares da justiça (arts. 149 a 161)",
+      "intervalos": [
+        "cpc:149-161"
+      ],
+      "topicos": [
+        "cpc-08"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:154",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 154, IV"
+      }
+    },
+    {
+      "id": "pc-5",
+      "materia": "processo_civil",
+      "nome": "Atos processuais e comunicação (arts. 176 a 275)",
+      "intervalos": [
+        "cpc:176-275"
+      ],
+      "topicos": [
+        "cpc-09",
+        "cpc-10",
+        "cpc-11",
+        "cpc-12",
+        "cpc-13",
+        "cpc-14"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:272",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 272, § 1º"
+      }
+    },
+    {
+      "id": "pc-6",
+      "materia": "processo_civil",
+      "nome": "Prova testemunhal (arts. 447 a 454)",
+      "intervalos": [
+        "cpc:447-454"
+      ],
+      "topicos": [
+        "cpc-15"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:453",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-7",
+      "materia": "processo_civil",
+      "nome": "Execução, penhora e avaliação (arts. 528 a 875)",
+      "intervalos": [
+        "cpc:528-553",
+        "cpc:771-875"
+      ],
+      "topicos": [
+        "cpc-16",
+        "cpc-18",
+        "cpc-19",
+        "cpc-20",
+        "cpc-21"
+      ],
+      "incidencia": {
+        "2023": 2,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:782",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpc:871",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpc:873",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cpc:535",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 782, § 1º; arts. 871 e 873"
+      }
+    },
+    {
+      "id": "pc-8",
+      "materia": "processo_civil",
+      "nome": "Procedimentos especiais (arts. 554 a 751)",
+      "intervalos": [
+        "cpc:554-751"
+      ],
+      "topicos": [
+        "cpc-17"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:695",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 695, § 4º"
+      }
+    },
+    {
+      "id": "pc-9",
+      "materia": "processo_civil",
+      "nome": "Recursos (arts. 994 a 1.022)",
+      "intervalos": [
+        "cpc:994-1022",
+        "cpc:502"
+      ],
+      "topicos": [
+        "cpc-15"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cpc:1022",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 1.022, III"
+      }
+    },
+    {
+      "id": "pc-10",
+      "materia": "processo_civil",
+      "nome": "JEC (Lei 9.099/1995)",
+      "intervalos": [
+        "l9099c:1-59"
+      ],
+      "topicos": [
+        "jec"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "l9099c:8",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "l9099c:19",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 8º, § 2º"
+      }
+    },
+    {
+      "id": "cf-a",
+      "materia": "constitucional",
+      "nome": "Princípios, direitos, nacionalidade e direitos políticos (arts. 1º a 16)",
+      "intervalos": [
+        "cf:1-16"
+      ],
+      "topicos": [
+        "cf-01",
+        "cf-02",
+        "cf-03"
+      ],
+      "incidencia": {
+        "2023": 6,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cf:1",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cf:5",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cf:6",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cf:8",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cf:14",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cf:15",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cf:12",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 5º, XXXI"
+      }
+    },
+    {
+      "id": "cf-b",
+      "materia": "constitucional",
+      "nome": "Organização do Estado (art. 18)",
+      "intervalos": [
+        "cf:18"
+      ],
+      "topicos": [
+        "cf-04"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cf:18",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2024: art. 18, § 4º"
+      }
+    },
+    {
+      "id": "cf-c",
+      "materia": "constitucional",
+      "nome": "Servidores públicos (arts. 37 a 41)",
+      "intervalos": [
+        "cf:37-41"
+      ],
+      "topicos": [
+        "cf-04"
+      ],
+      "incidencia": {
+        "2023": 2,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cf:37",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          },
+          {
+            "id": "cf:38",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          },
+          {
+            "id": "cf:40",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 37, XVI, e art. 38, III"
+      }
+    },
+    {
+      "id": "cf-d",
+      "materia": "constitucional",
+      "nome": "Poder Judiciário (arts. 92 a 99)",
+      "intervalos": [
+        "cf:92-99"
+      ],
+      "topicos": [
+        "cf-06"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cf:93",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cf:98",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cf:99",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cf-e",
+      "materia": "constitucional",
+      "nome": "TJ, Ministério Público e Defensoria (arts. 125, 127 e 134)",
+      "intervalos": [
+        "cf:125",
+        "cf:127",
+        "cf:134"
+      ],
+      "topicos": [
+        "cf-06"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cf:125",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cf:127",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2024: art. 125, § 3º, e art. 127"
+      }
+    },
+    {
+      "id": "adm-a",
+      "materia": "administrativo",
+      "nome": "Estatuto dos Servidores de SP (Lei 10.261/1968)",
+      "intervalos": [
+        "l10261:1-999"
+      ],
+      "topicos": [
+        "adm-01",
+        "adm-03"
+      ],
+      "incidencia": {
+        "2023": 5,
+        "2024": 6,
+        "dispositivosCobrados": [
+          {
+            "id": "l10261:3",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "l10261:47",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "l10261:57",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "l10261:176",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "l10261:243",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2024: conceito de funcionário, nomeação, posse, ponto e deveres"
+      }
+    },
+    {
+      "id": "adm-b",
+      "materia": "administrativo",
+      "nome": "Improbidade administrativa (Lei 8.429/1992)",
+      "intervalos": [
+        "l8429:1-999"
+      ],
+      "topicos": [
+        "adm-04"
+      ],
+      "incidencia": {
+        "2023": 3,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "l8429:9",
+            "anos": []
+          },
+          {
+            "id": "l8429:10",
+            "anos": []
+          },
+          {
+            "id": "l8429:11",
+            "anos": []
+          },
+          {
+            "id": "l8429:13",
+            "anos": []
+          }
+        ],
+        "observacao": "Arts. 9º a 11 e 13 (soma de 2023 e 2024)"
+      }
+    },
+    {
+      "id": "civ-1",
+      "materia": "civil",
+      "nome": "Pessoas, ausência e pessoa jurídica (arts. 1º a 62)",
+      "intervalos": [
+        "cc:1-62"
+      ],
+      "topicos": [
+        "cc-01",
+        "cc-02"
+      ],
+      "incidencia": {
+        "2023": 2,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:45",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cc:50",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cc:25",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:26",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "civ-2",
+      "materia": "civil",
+      "nome": "Domicílio e bens (arts. 70 a 103)",
+      "intervalos": [
+        "cc:70-103"
+      ],
+      "topicos": [
+        "cc-02",
+        "cc-03"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:93",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cc:76",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:77",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "civ-3",
+      "materia": "civil",
+      "nome": "Negócio jurídico, defeitos e prova (arts. 115 a 215)",
+      "intervalos": [
+        "cc:115-215"
+      ],
+      "topicos": [
+        "cc-05",
+        "cc-06"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 2,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:214",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:158",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:159",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:160",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:161",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:162",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:163",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:164",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:165",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "cc:213",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "civ-4",
+      "materia": "civil",
+      "nome": "Mandato e preposto (arts. 653 a 666; 1.169 a 1.173)",
+      "intervalos": [
+        "cc:653-666",
+        "cc:1169-1173"
+      ],
+      "topicos": [
+        "cc-08"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:657",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cc:1169",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2024: art. 1.169 e seguintes"
+      }
+    },
+    {
+      "id": "civ-5",
+      "materia": "civil",
+      "nome": "Posse (arts. 1.196 a 1.203)",
+      "intervalos": [
+        "cc:1196-1203"
+      ],
+      "topicos": [
+        "cc-09"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 0,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:1197",
+            "anos": [
+              "2023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "civ-6",
+      "materia": "civil",
+      "nome": "Penhor (arts. 1.431 a 1.472)",
+      "intervalos": [
+        "cc:1431-1472"
+      ],
+      "topicos": [
+        "cc-09"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:1470",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2024: espécies de penhor e registro"
+      }
+    },
+    {
+      "id": "civ-7",
+      "materia": "civil",
+      "nome": "Tutela e curatela (arts. 1.728 a 1.778)",
+      "intervalos": [
+        "cc:1728-1778"
+      ],
+      "topicos": [
+        "cc-08"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:1775",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "cc:1728",
+            "anos": [
+              "2024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "civ-8",
+      "materia": "civil",
+      "nome": "Herança e LINDB",
+      "intervalos": [
+        "cc:1784-2046",
+        "lindb:1-30"
+      ],
+      "topicos": [
+        "cc-08",
+        "cc-11"
+      ],
+      "incidencia": {
+        "2023": 0,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cc:1997",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "A LINDB nunca foi cobrada"
+      }
+    },
+    {
+      "id": "le-a",
+      "materia": "leg_especial",
+      "nome": "Execução fiscal (Lei 6.830/1980)",
+      "intervalos": [
+        "lef:1-42"
+      ],
+      "topicos": [
+        "le-01"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "lef:8",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          },
+          {
+            "id": "lef:7",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "lef:9",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "lef:10",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "lef:11",
+            "anos": [
+              "2024"
+            ]
+          },
+          {
+            "id": "lef:12",
+            "anos": [
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "2023: art. 8º, §§ 1º e 2º · 2024: arts. 7º a 12 (atos do oficial)"
+      }
+    },
+    {
+      "id": "le-b",
+      "materia": "leg_especial",
+      "nome": "Resolução CNJ 354/2020",
+      "intervalos": [
+        "cnj354:1-99"
+      ],
+      "topicos": [
+        "le-02"
+      ],
+      "incidencia": {
+        "2023": 1,
+        "2024": 1,
+        "dispositivosCobrados": [
+          {
+            "id": "cnj354:8",
+            "anos": [
+              "2023",
+              "2024"
+            ]
+          }
+        ],
+        "observacao": "Art. 8º nos dois anos"
+      }
+    },
+    {
+      "id": "le-c",
+      "materia": "leg_especial",
+      "nome": "Taxa judiciária (Lei Estadual 11.608/2003)",
+      "intervalos": [
+        "l11608:*"
+      ],
+      "topicos": [
+        "le-03"
+      ],
+      "incidencia": {
+        "2023": 2,
+        "2024": 1,
+        "dispositivosCobrados": [],
+        "observacao": "2023: art. 5º (diferimento) e art. 7º · 2024: diferimento de novo"
+      }
+    },
+    {
+      "id": "le-d",
+      "materia": "leg_especial",
+      "nome": "Normas de Serviço da Corregedoria (NSCGJ)",
+      "intervalos": [
+        "nscgj:1-9999"
+      ],
+      "topicos": [
+        "ns-01",
+        "ns-cap7-1",
+        "ns-cap7-2",
+        "ns-cap7-3",
+        "ns-cap7-4",
+        "ns-cap7-5",
+        "ns-cap7-6",
+        "ns-cap7-7",
+        "ns-cap7-8",
+        "ns-09"
+      ],
+      "incidencia": {
+        "2023": 4,
+        "2024": 5,
+        "dispositivosCobrados": [
+          {
+            "id": "nscgj:106",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "nscgj:310",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "nscgj:410",
+            "anos": [
+              "2023"
+            ]
+          },
+          {
+            "id": "nscgj:995",
+            "anos": [
+              "2023"
+            ]
+          }
+        ],
+        "observacao": "2023: arts. 106, 310, § 2º, 410 e 995 · 2024: arrombamento e reforço policial, carga única, aditamento, intimação do réu, férias e plantão"
+      }
+    }
+  ],
+  "fonteIncidencia": "Raio-X do Edital – Oficial de Justiça TJSP 2026, Aprovação Tribunais, 24/11/2026",
+  "fasesCronograma": [
+    {
+      "id": "nucleo",
+      "nome": "Núcleo do mandado",
+      "inicio": "2026-12-05",
+      "fim": "2026-12-20"
+    },
+    {
+      "id": "blocoII",
+      "nome": "Resto do Bloco II por incidência",
+      "inicio": "2026-12-21",
+      "fim": "2027-01-31"
+    },
+    {
+      "id": "simulados",
+      "nome": "Simulados e revisão",
+      "inicio": "2027-02-01",
+      "fim": "2027-03-13"
+    },
+    {
+      "id": "discursiva",
+      "nome": "Discursiva (2 respostas por semana)",
+      "inicio": "2026-12-05",
+      "fim": "2027-03-07"
     }
   ]
 }

@@ -25,4 +25,17 @@ describe('importação', () => {
     const r = importarFlashcardsTexto('frente,verso\nPergunta,Resposta\n', 'f.csv');
     expect(r.itens).toEqual([{ frente: 'Pergunta', verso: 'Resposta', materia: undefined, origem: 'manual' }]);
   });
+  it('aceita e valida tipo e armadilha (JSON e CSV)', () => {
+    const base = { id: 'q', materia: 'processo_civil', enunciado: 'e', alternativas: { A: 'a', B: 'b', C: 'c', D: 'd', E: 'e' }, gabarito: 'A' };
+    const ok = importarQuestoesTexto(JSON.stringify([{ ...base, tipo: 'caso', armadilha: 'prazo' }]));
+    expect(ok.itens[0].tipo).toBe('caso');
+    expect(ok.itens[0].armadilha).toBe('prazo');
+    const sem = importarQuestoesTexto(JSON.stringify([base]));
+    expect(sem.itens[0].tipo).toBeUndefined();
+    const ruim = importarQuestoesTexto(JSON.stringify([{ ...base, tipo: 'decoreba' }, { ...base, id: 'q2', armadilha: 'pegadinha' }]));
+    expect(ruim.erros).toHaveLength(2);
+    const csv = 'id;materia;enunciado;A;B;C;D;E;gabarito;tipo;armadilha\nq1;penal;x;a;b;c;d;e;A;lei_seca;instituto_vizinho\n';
+    const r = importarQuestoesTexto(csv, 'q.csv');
+    expect(r.itens[0]).toMatchObject({ tipo: 'lei_seca', armadilha: 'instituto_vizinho' });
+  });
 });

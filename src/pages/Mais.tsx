@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Titulo } from '../components/ui';
+import { progressoChecklist } from '../lib/checklist';
 import { hoje } from '../lib/datas';
 import { vencidos } from '../lib/sm2';
 import { useStore } from '../store/store';
@@ -7,11 +8,13 @@ import { useStore } from '../store/store';
 export default function Mais() {
   const cartoes = useStore((s) => vencidos(s.flashcards, hoje()).length);
   const andamento = useStore((s) => Boolean(s.simuladoAtual));
+  const ck = progressoChecklist(useStore((s) => s.checklistVunesp));
   const itens = [
     { to: '/simulados', t: 'Simulados', d: andamento ? 'Você tem um simulado em andamento' : 'Prova completa (70 q., 5 h) e minissimulados', e: '📝' },
+    { to: '/checklist', t: 'Checklist VUNESP', d: `${ck.feitos}/${ck.total} itens revisados · prazos, institutos vizinhos, temas fixos`, e: '✅' },
     { to: '/discursiva', t: 'Discursiva', d: 'Temas, editor cronometrado e autoavaliação', e: '✍️' },
     { to: '/revisao', t: 'Revisão', d: `${cartoes} flashcard(s) para hoje · caderno de erros · anotações`, e: '🔁' },
-    { to: '/atualidades', t: 'Atualidades', d: 'Registre notícias e revise por flashcard', e: '📰' },
+    { to: '/atualidades', t: 'Atualidades', d: 'Notícias por veículo e mês · EPD com prioridade', e: '📰' },
     { to: '/config', t: 'Configurações', d: 'Tema, backup, importar questões e flashcards', e: '⚙️' }
   ];
   return (

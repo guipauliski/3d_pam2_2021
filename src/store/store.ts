@@ -4,41 +4,27 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import exemplos from '../data/questoes-exemplo.json';
-import { adiarDia, gerarCronograma } from '../lib/cronograma';
+import { adiarDia, gerarCronograma, replanejar } from '../lib/cronograma';
+import {
+  VERSAO, dadosIniciais, migrarDados, type ConfigDiscursiva, type ConfigSimulado, type Dados, type SimuladoEmAndamento
+} from '../lib/dados';
 import { hoje } from '../lib/datas';
 import { edital, idDispositivo, rotuloArtigo } from '../lib/edital';
 import { novoCartao, revisar, type Qualidade } from '../lib/sm2';
 import type {
-  DiaPlano, Dispositivo, EstadoArtigo, Flashcard, Letra, Noticia, Questao, RedacaoDiscursiva,
-  ResultadoSimulado, StatusArtigo, Tentativa
+  DiaPlano, FaseCronograma, Flashcard, Letra, Noticia, Questao, RedacaoDiscursiva, ResultadoSimulado, StatusArtigo, Tentativa
 } from '../lib/types';
 
 export const QUESTOES_EXEMPLO = exemplos as unknown as Questao[];
 
-export interface SimuladoEmAndamento {
-  id: string; tipo: 'completo' | 'mini'; nome: string; questoes: string[];
-  respostas: Record<string, Letra | undefined>; inicio: number; duracaoMaxSeg: number; atual: number;
-}
-
-export interface Dados {
-  versao: number;
-  plano: DiaPlano[];
-  artigos: Record<string, EstadoArtigo>;
-  extras: Dispositivo[];
-  questoesImportadas: Questao[];
-  ocultarExemplos: boolean;
-  tentativas: Record<string, Tentativa[]>;
-  simulados: ResultadoSimulado[];
-  simuladoAtual?: SimuladoEmAndamento;
-  redacoes: RedacaoDiscursiva[];
-  flashcards: Flashcard[];
-  noticias: Noticia[];
-  notasTopico: Record<string, string>;
-  diasEstudados: string[];
-}
+export type { ConfigDiscursiva, ConfigSimulado, Dados, SimuladoEmAndamento } from '../lib/dados';
 
 interface Acoes {
   gerarPlano: () => void;
+  definirFases: (fases: FaseCronograma[]) => void;
+  marcarChecklist: (id: string, feito: boolean) => void;
+  definirConfigSimulado: (c: Partial<ConfigSimulado>) => void;
+  definirConfigDiscursiva: (c: Partial<ConfigDiscursiva>) => void;
   atualizarDia: (data: string, mudanca: Partial<DiaPlano>) => void;
   atualizarSessao: (data: string, sessaoId: string, mudanca: Partial<DiaPlano['sessoes'][number]>) => void;
   marcarDia: (data: string, feito: boolean) => void;
@@ -71,14 +57,6 @@ interface Acoes {
 
 export type Estado = Dados & Acoes;
 
-const VERSAO = 1;
-
-function dadosIniciais(): Dados {
-  return {
-    versao: VERSAO, plano: [], artigos: {}, extras: [], questoesImportadas: [], ocultarExemplos: false,
-    tentativas: {}, simulados: [], redacoes: [], flashcards: [], noticias: [], notasTopico: {}, diasEstudados: []
-  };
-}
 
 // Adaptador IndexedDB para o persist do Zustand. Se o IndexedDB falhar (modo privado), cai para localStorage.
 const armazenamento: StateStorage = {
@@ -103,7 +81,13 @@ export const useStore = create<Estado>()(
     (setS, getS) => ({
       ...dadosIniciais(),
 
-      gerarPlano: () => setS({ plano: gerarCronograma(edital) }),
+      gerarPlano: () => setS((s) => ({ plano: gerarCronograma(edital, { fases: s.fases }) })),
+      // Muda as datas das fases e regera o cronograma sem perder os dias já feitos.
+      definirFases: (fases) => setS((s) => ({ fases, plano: replanejar(s.plano, fases) })),
+      marcarChecklist: (id, feito) =>
+        setS((s) => ({ checklistVunesp: { ...s.checklistVunesp, [id]: feito }, diasEstudados: feito ? comEstudo(s.diasEstudados) : s.diasEstudados })),
+      definirConfigSimulado: (c) => setS((s) => ({ configSimulado: { ...s.configSimulado, ...c } })),
+      definirConfigDiscursiva: (c) => setS((s) => ({ configDiscursiva: { ...s.configDiscursiva, ...c } })),
 
       atualizarDia: (data, mudanca) =>
         setS((s) => ({ plano: s.plano.map((d) => (d.data === data ? { ...d, ...mudanca } : d)) })),
@@ -243,13 +227,19 @@ export const useStore = create<Estado>()(
       definirNotaTopico: (topico, texto) => setS((s) => ({ notasTopico: { ...s.notasTopico, [topico]: texto } })),
       registrarEstudo: () => setS((s) => ({ diasEstudados: comEstudo(s.diasEstudados) })),
 
-      restaurarBackup: (d) => setS({ ...dadosIniciais(), ...d, versao: VERSAO, simuladoAtual: undefined }),
-      apagarTudo: () => setS({ ...dadosIniciais(), plano: gerarCronograma(edital) })
+      // Backups antigos (versão 1) passam pela mesma migração do IndexedDB.
+      restaurarBackup: (d) => setS({ ...migrarDados(d, d.versao ?? 1), simuladoAtual: undefined }),
+      apagarTudo: () => {
+        const ini = dadosIniciais();
+        setS({ ...ini, plano: gerarCronograma(edital, { fases: ini.fases }) });
+      }
     }),
     {
       name: 'oj-tjsp-dados',
       version: VERSAO,
       storage: createJSONStorage(() => armazenamento),
+      // Dados salvos por versões anteriores são migrados ao abrir o app (o progresso é preservado).
+      migrate: (salvo, versao) => migrarDados(salvo, versao) as unknown as Estado,
       // Só os dados são salvos (as funções não).
       partialize: (s) => extrairDados(s) as unknown as Estado
     }
@@ -258,9 +248,10 @@ export const useStore = create<Estado>()(
 
 export function extrairDados(s: Dados): Dados {
   return {
-    versao: VERSAO, plano: s.plano, artigos: s.artigos, extras: s.extras, questoesImportadas: s.questoesImportadas,
+    versao: VERSAO, plano: s.plano, fases: s.fases, artigos: s.artigos, extras: s.extras, questoesImportadas: s.questoesImportadas,
     ocultarExemplos: s.ocultarExemplos, tentativas: s.tentativas, simulados: s.simulados, simuladoAtual: s.simuladoAtual,
-    redacoes: s.redacoes, flashcards: s.flashcards, noticias: s.noticias, notasTopico: s.notasTopico, diasEstudados: s.diasEstudados
+    redacoes: s.redacoes, flashcards: s.flashcards, noticias: s.noticias, notasTopico: s.notasTopico, diasEstudados: s.diasEstudados,
+    checklistVunesp: s.checklistVunesp, configSimulado: s.configSimulado, configDiscursiva: s.configDiscursiva
   };
 }
 

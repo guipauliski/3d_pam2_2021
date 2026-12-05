@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Atualidades from './pages/Atualidades';
+import Checklist from './pages/Checklist';
 import Config from './pages/Config';
 import Cronograma from './pages/Cronograma';
 import DiaDetalhe from './pages/DiaDetalhe';
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/discursiva" element={<Discursiva />} />
         <Route path="/revisao" element={<Revisao />} />
         <Route path="/atualidades" element={<Atualidades />} />
+        <Route path="/checklist" element={<Checklist />} />
         <Route path="/config" element={<Config />} />
         <Route path="/mais" element={<Mais />} />
         <Route path="*" element={<Painel />} />

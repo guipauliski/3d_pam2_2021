@@ -1,6 +1,6 @@
 // Validação e conversão de questões/flashcards importados (JSON ou CSV).
 import { materiaPorId } from './edital';
-import { LETRAS, type Flashcard, type Letra, type Questao } from './types';
+import { ARMADILHAS, LETRAS, TIPOS_QUESTAO, type Armadilha, type Flashcard, type Letra, type Questao, type TipoQuestao } from './types';
 
 export interface ResultadoImportacao<T> { itens: T[]; erros: string[] }
 
@@ -47,7 +47,8 @@ export function questaoDeCsv(r: Record<string, string>): unknown {
     dispositivos: r.dispositivos ? r.dispositivos.split('|').map((x) => x.trim()).filter(Boolean) : [],
     enunciado: r.enunciado, alternativas: alt, gabarito: (r.gabarito ?? '').toUpperCase(),
     explicacao_conceito: r.explicacao_conceito ?? '', explicacao_raciocinio: r.explicacao_raciocinio ?? '',
-    fundamento_por_alternativa: fund, dificuldade: r.dificuldade || undefined, origem: r.origem || 'autoral estilo VUNESP'
+    fundamento_por_alternativa: fund, dificuldade: r.dificuldade || undefined, origem: r.origem || 'autoral estilo VUNESP',
+    tipo: r.tipo || undefined, armadilha: r.armadilha || undefined
   };
 }
 
@@ -64,6 +65,12 @@ export function validarQuestao(x: unknown, i: number): { q?: Questao; erro?: str
   if (faltaAlt.length) return { erro: `${pos} (${o.id}): faltam alternativas ${faltaAlt.join(', ')}` };
   const gabarito = String(o.gabarito).toUpperCase() as Letra;
   if (!LETRAS.includes(gabarito)) return { erro: `${pos} (${o.id}): gabarito deve ser A–E` };
+  const tipo = o.tipo ? String(o.tipo) : undefined;
+  if (tipo && !TIPOS_QUESTAO.some((t) => t.id === tipo)) return { erro: `${pos} (${o.id}): tipo "${tipo}" inválido (use lei_seca, caso ou conceito)` };
+  const armadilha = o.armadilha ? String(o.armadilha) : undefined;
+  if (armadilha && !ARMADILHAS.some((a) => a.id === armadilha)) {
+    return { erro: `${pos} (${o.id}): armadilha "${armadilha}" inválida (use ${ARMADILHAS.map((a) => a.id).join(', ')})` };
+  }
   const fundBruto = (o.fundamento_por_alternativa ?? {}) as Record<string, Partial<{ texto_legal: string; comentario: string }>>;
   const fundamento = Object.fromEntries(
     LETRAS.map((l) => [l, { texto_legal: fundBruto[l]?.texto_legal ?? '', comentario: fundBruto[l]?.comentario ?? '' }])
@@ -82,7 +89,9 @@ export function validarQuestao(x: unknown, i: number): { q?: Questao; erro?: str
     fundamento_por_alternativa: fundamento,
     dificuldade: o.dificuldade as Questao['dificuldade'],
     origem: String(o.origem ?? 'autoral estilo VUNESP'),
-    exemplo: Boolean(o.exemplo)
+    exemplo: Boolean(o.exemplo),
+    ...(tipo ? { tipo: tipo as TipoQuestao } : {}),
+    ...(armadilha ? { armadilha: armadilha as Armadilha } : {})
   };
   q.bloco = materiaPorId[materia].bloco; // o bloco sempre segue a matéria do edital
   return { q };
