@@ -14,6 +14,7 @@ Tudo fica salvo **no próprio aparelho**: não há servidor nem login.
 | **Simulados** | Completo (15/40/3/7/5; Bloco II montado por faixa e incidência; cronômetro de 5 h com aviso em 3h20 para a discursiva) e minissimulados. Resultado com nota de 0 a 10, acertos por bloco e por matéria, critérios de desempate, habilitado ou eliminado e gráfico de evolução |
 | **Discursiva** | 13 temas (os de cumprimento de mandado primeiro), linhas e valor por questão configuráveis, meta de 2 respostas por semana, editor com contador de linhas e palavras, cronômetro, autoavaliação pelos 8 critérios do edital, nota estimada (meta: 60% do valor) e checklist das causas de nota zero |
 | **Revisão** | Flashcards com repetição espaçada (SM-2), caderno de erros automático e todas as anotações |
+| **Conteúdo obrigatório** | Artigos do Bloco II classificados em Obrigatório / Alta / Média / Baixa chance de cair em 2026, com o texto da lei embutido, status de estudo e filtro por matéria (veja “Fonte dos dados de incidência”) |
 | **Checklist VUNESP** | Revisão marcada item a item: prazos, frações, idades e listas fechadas de cada faixa; pares de institutos vizinhos; temas fixos das Q71–Q73; NSCGJ sobre mandados; Estatuto SP; EPD; Lei 11.608/2003 |
 | **Atualidades** | Registro de notícias (data, tema, resumo, veículo, link, tags), filtro por mês e por tag, destaque do EPD (prioridade alta), flashcard opcional |
 | **Configurações** | Tema claro, escuro ou do sistema, backup (exportar e restaurar), importação de questões e flashcards (JSON ou CSV) e nova geração do cronograma |
@@ -165,6 +166,15 @@ Raio-X do Edital, Aprovação Tribunais, 24/11/2026 (Raio-X do Edital – Oficia
   - Em Improbidade, os arts. 9º a 11 e 13 aparecem sem separação por ano: o selo diz "Caiu em 2023/2024".
   - A faixa CPC 77–112 não consta do Raio-X e foi registrada com zero questões.
 - Se sair um Raio-X novo, edite só esses dois blocos do `edital.json`. Os testes (`tests/incidencia.test.ts`) conferem se as somas por matéria batem.
+
+### Como a chance de cair é calculada (Conteúdo obrigatório)
+
+1. Cada matéria do Raio-X tem a projeção de questões para 2026.
+2. A fatia de uma faixa é a sua participação nas questões de 2023 e 2024 da matéria, suavizada com +0,5 questão por faixa (faixa que nunca caiu não fica com chance zero).
+3. Chance de a faixa ter ao menos 1 questão em 2026 = 1 − (1 − fatia)^(questões projetadas). Faixa com ≥ 70% → Obrigatório; 55–69% → Alta; 35–54% → Média; < 35% → Baixa.
+4. O artigo parte do nível da faixa: caiu em 2023 e 2024 → sempre Obrigatório; caiu em um ano → sobe um nível; está no checklist VUNESP → fica no nível da faixa; nunca caiu → desce um nível.
+
+É uma estimativa estatística a partir de duas provas, não uma garantia. O código está em `src/lib/prioridade.ts`.
 
 ## Sobre o conteúdo
 

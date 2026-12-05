@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import Atualidades from './pages/Atualidades';
 import Checklist from './pages/Checklist';
+import Obrigatorio from './pages/Obrigatorio';
 import Config from './pages/Config';
 import Cronograma from './pages/Cronograma';
 import DiaDetalhe from './pages/DiaDetalhe';
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="/revisao" element={<Revisao />} />
         <Route path="/atualidades" element={<Atualidades />} />
         <Route path="/checklist" element={<Checklist />} />
+        <Route path="/obrigatorio" element={<Obrigatorio />} />
         <Route path="/config" element={<Config />} />
         <Route path="/mais" element={<Mais />} />
         <Route path="*" element={<Painel />} />

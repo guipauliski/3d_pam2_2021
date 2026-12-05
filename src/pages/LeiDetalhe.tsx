@@ -7,14 +7,10 @@ import { dispositivosDoTopico, edital, leiPorId, resumoArtigos } from '../lib/ed
 import { faixasDoTopico, jaCaiu, nomeCurto } from '../lib/incidencia';
 import { textoCorrido, useTextosLei, type TextoArtigo } from '../lib/textosLei';
 import type { Dispositivo, StatusArtigo } from '../lib/types';
+import { nivelInfo, nivelPorArtigo } from '../lib/prioridade';
+import { STATUS } from '../lib/statusArtigo';
 import { useStore } from '../store/store';
 
-const STATUS: { id: StatusArtigo; rotulo: string; cls: string }[] = [
-  { id: 'nao_lido', rotulo: 'Não lido', cls: 'bg-slate-600 text-white' },
-  { id: 'lido', rotulo: 'Lido', cls: 'bg-blue-700 text-white' },
-  { id: 'revisado', rotulo: 'Revisado', cls: 'bg-violet-700 text-white' },
-  { id: 'dominado', rotulo: 'Dominado', cls: 'bg-emerald-600 text-white' }
-];
 
 export default function LeiDetalhe() {
   const { lei: leiId = '' } = useParams();
@@ -136,6 +132,11 @@ function ArtigoItem({ d, sigla, materia, abertoInicial, texto: oficial, carregan
           {d.rotulo} {d.extra && <span className="text-xs font-normal text-slate-500">(adicionado por você)</span>}
           {estado?.texto?.trim() && <span className="ml-1 text-xs text-emerald-600" title="você tem anotações neste artigo">✎</span>}
           {' '}<SeloCaiu id={d.id} />
+          {(nivelPorArtigo.get(d.id) ?? 0) >= 2 && (
+            <span className={cx('ml-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold', nivelInfo(nivelPorArtigo.get(d.id)!).cls)}>
+              {nivelInfo(nivelPorArtigo.get(d.id)!).rotulo}
+            </span>
+          )}
         </span>
         <span className={cx('rounded-full px-2 py-0.5 text-xs', atual.cls)}>{atual.rotulo}</span>
       </button>

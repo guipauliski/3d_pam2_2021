@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SessaoItem } from '../components/SessaoItem';
 import { Barra, Botao, COR_FUNDO, Cartao, LinkBotao, Selo, pct } from '../components/ui';
 import { progressoChecklist } from '../lib/checklist';
+import { CONTEUDO } from '../lib/prioridade';
 import { calcularSequencia, diferencaDias, formatarData, hoje, inicioSemana, somarDias } from '../lib/datas';
 import { edital, materiaPorId } from '../lib/edital';
 import { campeoes, nomeCurto, totalFaixa } from '../lib/incidencia';
@@ -43,6 +44,9 @@ export default function Painel() {
   const seg = inicioSemana(h);
   const discSemana = redacoes.filter((r) => r.data >= seg && r.data <= somarDias(seg, 6)).length;
   const ck = progressoChecklist(checklist);
+  const obrig = CONTEUDO.filter((c) => c.nivel === 3);
+  const obrigFeitos = obrig.filter((c) => artigos[c.d.id] && artigos[c.d.id].status !== 'nao_lido').length;
+  const obrigDominados = obrig.filter((c) => artigos[c.d.id]?.status === 'dominado').length;
   const faseAtual = fases.find((f) => f.id !== 'discursiva' && h >= f.inicio && h <= f.fim);
   const cj = edital.concurso.minhaCJ;
 
@@ -134,6 +138,15 @@ export default function Painel() {
           <Barra valor={pct(ck.feitos, ck.total)} className="mt-2" />
         </Link>
       </div>
+
+      <Link to="/obrigatorio" className="block rounded-2xl border-2 border-red-600/70 bg-white p-4 dark:bg-slate-900">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="font-semibold">🎯 Conteúdo obrigatório</p>
+          <p className="text-sm font-semibold">{obrigFeitos}/{obrig.length}</p>
+        </div>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Artigos com maior chance de cair · {obrigDominados} dominados</p>
+        <Barra valor={pct(obrigFeitos, obrig.length)} className="mt-2" cor="bg-red-600" />
+      </Link>
 
       <Cartao titulo="Campeões de incidência" acao={<Link to="/lei-seca" className="text-sm font-medium text-blue-800 dark:text-blue-300">Mapa</Link>}>
         <ol className="space-y-2">
