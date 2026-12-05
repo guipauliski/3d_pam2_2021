@@ -4,7 +4,7 @@
 //    na íntegra, o dispositivo legal logo abaixo e o comentário de por que está certa/errada.
 import { useState } from 'react';
 import { leiPorId, nomeMateria, rotuloArtigo, todosDispositivos, topicoPorId } from '../lib/edital';
-import { LETRAS, type Letra, type Questao } from '../lib/types';
+import { ARMADILHAS, LETRAS, TIPOS_QUESTAO, type Letra, type Questao } from '../lib/types';
 import { Botao, Selo, cx } from './ui';
 
 const dispMap = new Map(todosDispositivos.map((d) => [d.id, d]));
@@ -23,6 +23,7 @@ export function CabecalhoQuestao({ q }: { q: Questao }) {
       {q.topico && topicoPorId[q.topico] && <Selo>{topicoPorId[q.topico].nome}</Selo>}
       <Selo tom={q.exemplo || /exemplo/i.test(q.origem) ? 'amarelo' : /real/i.test(q.origem) ? 'verde' : 'roxo'}>{q.origem}</Selo>
       {q.dificuldade && <Selo>{{ facil: 'fácil', media: 'média', dificil: 'difícil' }[q.dificuldade]}</Selo>}
+      {q.tipo && <Selo tom="verde">{TIPOS_QUESTAO.find((t) => t.id === q.tipo)?.rotulo}</Selo>}
     </div>
   );
 }
@@ -37,6 +38,12 @@ export function Explicacao({ q, marcada }: { q: Questao; marcada?: Letra }) {
         : acertou ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200' : 'bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200')}>
         {marcada === undefined ? `Em branco. Gabarito: ${q.gabarito}` : acertou ? `✓ Você acertou! Gabarito: ${q.gabarito}` : `✗ Você marcou ${marcada}. Gabarito: ${q.gabarito}`}
       </div>
+
+      {q.armadilha && (
+        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
+          🪤 Armadilha da banca: <b>{ARMADILHAS.find((a) => a.id === q.armadilha)?.rotulo}</b>
+        </p>
+      )}
 
       {q.explicacao_conceito && (
         <div>

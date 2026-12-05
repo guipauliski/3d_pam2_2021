@@ -4,6 +4,7 @@ import { QuestaoPratica, rotuloDispositivo } from '../components/QuestaoCard';
 import { Botao, Cartao, Rotulo, Titulo, Vazio, campo } from '../components/ui';
 import { edital, materiaPorId, topicoPorId, topicosDaMateria } from '../lib/edital';
 import { embaralhar } from '../lib/simulado';
+import { ARMADILHAS, TIPOS_QUESTAO, type Questao, type Tentativa } from '../lib/types';
 import { useBanco, useStore } from '../store/store';
 
 type Modo = 'materia' | 'topico' | 'artigo' | 'aleatorio' | 'erradas' | 'nao_respondidas';
@@ -29,6 +30,8 @@ export default function Questoes() {
   const [topico, setTopico] = useState(topicoParam);
   const [artigo, setArtigo] = useState('');
   const [quantidade, setQuantidade] = useState(10);
+  const [tipo, setTipo] = useState('');
+  const [armadilha, setArmadilha] = useState('');
   const [fila, setFila] = useState<string[] | null>(null);
   const [idx, setIdx] = useState(0);
   const [acertosSessao, setAcertosSessao] = useState(0);
@@ -41,6 +44,8 @@ export default function Questoes() {
   const filtradas = useMemo(() => {
     return banco.filter((q) => {
       const t = tentativas[q.id];
+      if (tipo && q.tipo !== tipo) return false;
+      if (armadilha && q.armadilha !== armadilha) return false;
       switch (modo) {
         case 'materia': return !materia || q.materia === materia;
         case 'topico': return q.topico === topico;
@@ -50,7 +55,7 @@ export default function Questoes() {
         default: return !materia || q.materia === materia;
       }
     });
-  }, [banco, tentativas, modo, materia, topico, artigo]);
+  }, [banco, tentativas, modo, materia, topico, artigo, tipo, armadilha]);
 
   const iniciar = () => {
     setFila(embaralhar(filtradas.map((q) => q.id)).slice(0, quantidade));
@@ -129,6 +134,20 @@ export default function Questoes() {
               </select>
             </Rotulo>
           )}
+          <div className="grid grid-cols-2 gap-2">
+            <Rotulo texto="Tipo">
+              <select className={campo} value={tipo} onChange={(e) => setTipo(e.target.value)}>
+                <option value="">Todos</option>
+                {TIPOS_QUESTAO.map((t) => <option key={t.id} value={t.id}>{t.rotulo}</option>)}
+              </select>
+            </Rotulo>
+            <Rotulo texto="Armadilha">
+              <select className={campo} value={armadilha} onChange={(e) => setArmadilha(e.target.value)}>
+                <option value="">Todas</option>
+                {ARMADILHAS.map((a) => <option key={a.id} value={a.id}>{a.rotulo}</option>)}
+              </select>
+            </Rotulo>
+          </div>
           <Rotulo texto="Quantidade">
             <select className={campo} value={quantidade} onChange={(e) => setQuantidade(Number(e.target.value))}>
               {[5, 10, 20, 40, 100].map((n) => <option key={n} value={n}>{n} questões</option>)}
@@ -147,6 +166,8 @@ export default function Questoes() {
         </Vazio>
       )}
 
+      <EstatisticasTipo banco={banco} tentativas={tentativas} />
+
       <Cartao titulo="Questões por matéria">
         <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
           {materiasComQuestoes.map((m) => {
@@ -163,5 +184,43 @@ export default function Questoes() {
         </ul>
       </Cartao>
     </div>
+  );
+}
+
+/** Acerto por tipo de questão e por armadilha (última tentativa de cada questão). */
+function EstatisticasTipo({ banco, tentativas }: { banco: Questao[]; tentativas: Record<string, Tentativa[]> }) {
+  const linha = (qs: Questao[]) => {
+    const resp = qs.filter((q) => tentativas[q.id]?.length);
+    const ok = resp.filter((q) => tentativas[q.id].at(-1)!.correta).length;
+    return { n: qs.length, resp: resp.length, pctOk: resp.length ? Math.round((ok / resp.length) * 100) : undefined };
+  };
+  const tabela = (titulo: string, itens: { id: string; rotulo: string }[], chave: 'tipo' | 'armadilha') => (
+    <div>
+      <h3 className="mb-1 text-sm font-semibold">{titulo}</h3>
+      <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
+        {[...itens, { id: '', rotulo: 'Sem classificação' }].map((i) => {
+          const l = linha(banco.filter((q) => (q[chave] ?? '') === i.id));
+          if (!l.n) return null;
+          return (
+            <li key={i.id || 'sem'} className="flex justify-between py-1.5">
+              <span>{i.rotulo}</span>
+              <span className="text-slate-500">{l.n} q. · {l.pctOk === undefined ? 'não respondidas' : <b className={l.pctOk < 50 ? 'text-red-600' : 'text-slate-800 dark:text-slate-200'}>{l.pctOk}% acerto</b>}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+  return (
+    <Cartao titulo="Acerto por tipo e por armadilha">
+      <p className="mb-3 text-xs text-slate-500">
+        Perfil da prova (2023/2024): 57% lei seca, 41% caso prático, 3% conceito; jurisprudência só uma vez. Armadilhas mais comuns: prazos, frações, idades,
+        listas fechadas, instituto vizinho e troca de titular da competência.
+      </p>
+      <div className="space-y-4">
+        {tabela('Por tipo', TIPOS_QUESTAO, 'tipo')}
+        {tabela('Por armadilha', ARMADILHAS, 'armadilha')}
+      </div>
+    </Cartao>
   );
 }

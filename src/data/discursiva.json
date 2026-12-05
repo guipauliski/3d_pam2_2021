@@ -23,42 +23,80 @@
       "titulo": "Citação com hora certa no processo civil",
       "enunciado": "Em diligência para citação, o oficial de justiça não encontra o réu em sua residência por duas vezes e percebe indícios de que ele está se ocultando. Explique como o oficial deve proceder, indicando os requisitos legais, as formalidades do ato e as providências posteriores à citação.",
       "dispositivos": ["CPC, arts. 252 a 254", "CPC, art. 154, I", "CPC, art. 212"],
-      "dicas": ["Requisitos: 2 tentativas + suspeita de ocultação.", "Intimação de familiar ou vizinho; retorno no dia útil imediato, na hora designada.", "Certidão circunstanciada; contrafé; comunicação posterior pelo escrivão (art. 254)."]
+      "dicas": ["Requisitos: 2 tentativas + suspeita de ocultação.", "Intimação de familiar ou vizinho; retorno no dia útil imediato, na hora designada.", "Certidão circunstanciada; contrafé; comunicação posterior pelo escrivão (art. 254)."],
+      "prioritario": true
+    },
+    {
+      "id": "disc-intimacao",
+      "titulo": "Intimações no processo civil",
+      "enunciado": "Conceitue intimação e explique em que situações ela será realizada por oficial de justiça, indicando o que deve constar da certidão.",
+      "dispositivos": ["CPC, arts. 269 a 275"],
+      "dicas": ["Conceito (art. 269).", "Por oficial quando frustrada a intimação eletrônica ou por correio (art. 275).", "Requisitos da certidão (art. 275, § 1º)."],
+      "prioritario": true
     },
     {
       "id": "disc-penhora-arrombamento",
       "titulo": "Penhora e ordem de arrombamento",
       "enunciado": "Ao cumprir mandado de penhora, o oficial de justiça encontra as portas da casa do executado fechadas, com o claro propósito de impedir a diligência. Descreva o procedimento legal a ser adotado até a lavratura do auto, mencionando o papel do juiz, das testemunhas e da força policial.",
       "dispositivos": ["CPC, arts. 845 e 846", "CPC, arts. 838 a 841", "CF, art. 5º, XI"],
-      "dicas": ["Comunicação ao juiz e pedido de ordem de arrombamento.", "2 oficiais, 2 testemunhas, auto circunstanciado.", "Requisição de força policial; respeito ao horário (art. 5º, XI, da CF)."]
+      "dicas": ["Comunicação ao juiz e pedido de ordem de arrombamento.", "2 oficiais, 2 testemunhas, auto circunstanciado.", "Requisição de força policial; respeito ao horário (art. 5º, XI, da CF)."],
+      "prioritario": true
     },
     {
       "id": "disc-avaliacao",
       "titulo": "Avaliação de bens pelo oficial de justiça",
       "enunciado": "Discorra sobre a avaliação de bens penhorados realizada pelo oficial de justiça, indicando quando ela cabe ao oficial, o conteúdo do laudo e as hipóteses em que se admite nova avaliação.",
       "dispositivos": ["CPC, arts. 870 a 875", "CPC, art. 154, V"],
-      "dicas": ["Regra: avaliação feita pelo oficial (art. 870).", "Nomeação de avaliador quando exigir conhecimentos especializados.", "Conteúdo do laudo; casos de nova avaliação (art. 873)."]
+      "dicas": ["Regra: avaliação feita pelo oficial (art. 870).", "Nomeação de avaliador quando exigir conhecimentos especializados.", "Conteúdo do laudo; casos de nova avaliação (art. 873)."],
+      "prioritario": true
     },
     {
-      "id": "disc-citacao-penal",
-      "titulo": "Citação no processo penal",
-      "enunciado": "Diferencie a citação por mandado, a citação com hora certa e a citação por edital no processo penal, indicando em que situação cada uma é cabível e os requisitos do mandado de citação.",
-      "dispositivos": ["CPP, arts. 351 a 363"],
-      "dicas": ["Mandado: réu no território do juiz (art. 351).", "Requisitos do mandado (art. 352) e da citação (art. 357).", "Oculta-se → hora certa (art. 362); não encontrado → edital 15 dias (art. 361)."]
+      "id": "disc-arresto",
+      "titulo": "Arresto executivo pelo oficial de justiça",
+      "enunciado": "Ao cumprir mandado de citação em execução por quantia certa, o oficial de justiça não encontra o executado, mas localiza bens dele. Explique como o oficial deve proceder, desde o arresto até a conversão em penhora, incluindo as novas tentativas de citação.",
+      "dispositivos": ["CPC, art. 830", "CPC, arts. 252 a 254", "CPC, art. 154"],
+      "dicas": ["Arresto de bens suficientes quando o executado não é encontrado (art. 830, caput).", "Nos dias seguintes, novas procuras em dias distintos e hora certa se houver suspeita de ocultação (art. 830, § 1º – confira prazo e número de tentativas no texto oficial).", "Citação por edital a pedido do exequente; conversão do arresto em penhora (art. 830, §§ 2º e 3º).", "Certidão pormenorizada de cada diligência."],
+      "prioritario": true
     },
     {
       "id": "disc-prisao",
       "titulo": "Cumprimento de mandado de prisão",
       "enunciado": "Explique as regras para o cumprimento de mandado de prisão, abordando o horário e o local em que a prisão pode ser efetuada, o emprego de força e as providências quando o réu se refugia em casa.",
       "dispositivos": ["CPP, arts. 283 a 293", "CF, art. 5º, XI"],
-      "dicas": ["Prisão em qualquer dia e hora, respeitada a inviolabilidade do domicílio (art. 283, § 2º).", "Emprego de força só o indispensável (art. 284).", "Casa: de dia entra; à noite guarda as saídas até o amanhecer (art. 293)."]
+      "dicas": ["Prisão em qualquer dia e hora, respeitada a inviolabilidade do domicílio (art. 283, § 2º).", "Emprego de força só o indispensável (art. 284).", "Casa: de dia entra; à noite guarda as saídas até o amanhecer (art. 293)."],
+      "prioritario": true
     },
     {
       "id": "disc-busca",
       "titulo": "Busca e apreensão domiciliar",
       "enunciado": "Disserte sobre a busca domiciliar no processo penal: hipóteses, requisitos do mandado, horário e forma de execução.",
       "dispositivos": ["CPP, arts. 240 a 250", "CF, art. 5º, XI"],
-      "dicas": ["Hipóteses do art. 240, § 1º.", "Requisitos do mandado (art. 243).", "Busca de dia, salvo consentimento (art. 245); leitura do mandado ao morador; auto circunstanciado."]
+      "dicas": ["Hipóteses do art. 240, § 1º.", "Requisitos do mandado (art. 243).", "Busca de dia, salvo consentimento (art. 245); leitura do mandado ao morador; auto circunstanciado."],
+      "prioritario": true
+    },
+    {
+      "id": "disc-certidao",
+      "titulo": "Certidão do oficial de justiça no cumprimento do mandado",
+      "enunciado": "Explique o que o oficial de justiça deve fazer ao encontrar o citando e o que deve constar da certidão lavrada após o cumprimento do mandado de citação, inclusive quando o citando se recusa a assinar ou a receber a contrafé.",
+      "dispositivos": ["CPC, art. 251", "CPC, art. 154", "NSCGJ, Tomo I, Cap. VII (arts. 994 a 1.091-A)"],
+      "dicas": ["Leitura do mandado e entrega da contrafé (art. 251, I).", "Portar por fé se recebeu ou recusou a contrafé; nota de ciente ou certificação de que não foi aposta (art. 251, II e III).", "Fé pública: lugar, dia, hora e ocorrências; regras de certidão das NSCGJ (confira o texto oficial)."],
+      "prioritario": true
+    },
+    {
+      "id": "disc-citacao-eletronica",
+      "titulo": "Cumprimento digital de atos (Res. CNJ 354/2020) e citação eletrônica",
+      "enunciado": "Discorra sobre a possibilidade de o oficial de justiça cumprir citações e intimações por meio eletrônico, indicando o fundamento normativo, a condição para a validade do ato e as cautelas na certidão.",
+      "dispositivos": ["Res. CNJ 354/2020, art. 8º", "CPC, art. 246", "CPC, art. 154"],
+      "dicas": ["Res. CNJ 354/2020, art. 8º (caiu em 2023 e 2024): cumprimento do ato por meio eletrônico – confira no texto oficial a condição de ciência do destinatário.", "CPC, art. 246: citação preferencialmente por meio eletrônico.", "Certidão: registrar o meio usado e como se confirmou a ciência do destinatário."],
+      "prioritario": true
+    },
+    {
+      "id": "disc-citacao-penal",
+      "titulo": "Citação no processo penal",
+      "enunciado": "Diferencie a citação por mandado, a citação com hora certa e a citação por edital no processo penal, indicando em que situação cada uma é cabível e os requisitos do mandado de citação.",
+      "dispositivos": ["CPP, arts. 351 a 363"],
+      "dicas": ["Mandado: réu no território do juiz (art. 351).", "Requisitos do mandado (art. 352) e da citação (art. 357).", "Oculta-se → hora certa (art. 362); não encontrado → edital 15 dias (art. 361)."],
+      "prioritario": true
     },
     {
       "id": "disc-atribuicoes",
@@ -80,13 +118,6 @@
       "enunciado": "Explique o procedimento de cumprimento de sentença que reconhece a obrigação de prestar alimentos, com ênfase nas hipóteses e no regime da prisão civil do devedor.",
       "dispositivos": ["CPC, art. 528", "CF, art. 5º, LXVII"],
       "dicas": ["Intimação pessoal para pagar em 3 dias, provar que pagou ou justificar.", "Prisão de 1 a 3 meses em regime fechado, separado dos presos comuns.", "Só as 3 prestações anteriores ao ajuizamento e as que vencerem no curso do processo."]
-    },
-    {
-      "id": "disc-intimacao",
-      "titulo": "Intimações no processo civil",
-      "enunciado": "Conceitue intimação e explique em que situações ela será realizada por oficial de justiça, indicando o que deve constar da certidão.",
-      "dispositivos": ["CPC, arts. 269 a 275"],
-      "dicas": ["Conceito (art. 269).", "Por oficial quando frustrada a intimação eletrônica ou por correio (art. 275).", "Requisitos da certidão (art. 275, § 1º)."]
     }
   ]
 }

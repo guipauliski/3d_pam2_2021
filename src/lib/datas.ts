@@ -71,3 +71,9 @@ export function formatarDuracao(seg: number): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return h > 0 ? `${h}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
 }
+
+/** Segunda-feira da semana (seg–dom) que contém a data. */
+export function inicioSemana(iso: string): string {
+  const dow = diaDaSemana(iso);
+  return somarDias(iso, dow === 0 ? -6 : 1 - dow);
+}
