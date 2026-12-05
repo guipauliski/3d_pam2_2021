@@ -6,6 +6,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 // base './' permite publicar em subpastas (ex.: GitHub Pages) sem configurar nada.
 export default defineConfig({
   base: './',
+  // O texto das leis (textos-lei) é um arquivo à parte, carregado só ao abrir a Lei seca.
+  build: { chunkSizeWarningLimit: 800 },
   plugins: [
     react(),
     VitePWA({

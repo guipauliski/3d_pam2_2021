@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ChipFaixa, SeloCaiu } from '../components/Incidencia';
+import { TextoLei } from '../components/TextoLei';
 import { Botao, Cartao, Selo, Titulo, campo, cx } from '../components/ui';
 import { dispositivosDoTopico, edital, leiPorId, resumoArtigos } from '../lib/edital';
 import { faixasDoTopico, jaCaiu, nomeCurto } from '../lib/incidencia';
+import { textoCorrido, useTextosLei, type TextoArtigo } from '../lib/textosLei';
 import type { Dispositivo, StatusArtigo } from '../lib/types';
 import { useStore } from '../store/store';
 
@@ -22,13 +24,17 @@ export default function LeiDetalhe() {
   const artigos = useStore((s) => s.artigos);
   const [filtro, setFiltro] = useState<StatusArtigo | 'todos'>('todos');
   const [soCairam, setSoCairam] = useState(params.get('caiu') === '1');
+  const textos = useTextosLei();
+  const [verTexto, setVerTexto] = useState(() => { try { return localStorage.getItem('oj-ver-texto') !== '0'; } catch { return true; } });
+  const mudarVerTexto = (v: boolean) => { setVerTexto(v); try { localStorage.setItem('oj-ver-texto', v ? '1' : '0'); } catch { /* sem armazenamento */ } };
   const alvo = params.get('topico');
   const [abertos, setAbertos] = useState<Set<string>>(() => new Set(alvo ? [alvo] : []));
   const alternar = (id: string) => setAbertos((a) => { const n = new Set(a); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-
+  const temTexto = Boolean(textos);
+  // Rola até o tópico pedido; de novo quando o texto chega (a página cresce acima dele).
   useEffect(() => {
     if (alvo) document.getElementById(alvo)?.scrollIntoView({ block: 'start' });
-  }, [alvo]);
+  }, [alvo, temTexto]);
 
   if (!lei) return <Titulo voltar="/lei-seca">Lei não encontrada</Titulo>;
   const topicos = edital.topicos.filter((t) => t.lei === lei.id);
@@ -37,14 +43,10 @@ export default function LeiDetalhe() {
     <div className="space-y-4">
       <Titulo voltar="/lei-seca" sub={`Fonte oficial: ${lei.fonte.nome}`}>{lei.nome}</Titulo>
 
-      <Cartao>
-        <a href={lei.fonte.url} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-800 px-4 text-sm font-medium text-white">
-          Abrir texto oficial ({lei.fonte.nome}) ↗
-        </a>
-        <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-          Dica: na página oficial, use "Localizar na página" do navegador e procure, por exemplo, "Art. 252". Copie o artigo inteiro (com parágrafos e incisos) e cole no campo do artigo aqui. A plataforma não traz texto de lei pronto, para você estudar sempre pela fonte oficial e atualizada.
-        </p>
-      </Cartao>
+      <p className="text-xs text-slate-600 dark:text-slate-400">
+        O texto de cada artigo já está aqui, o mesmo da aba Lei Seca. Toque no artigo para marcar o status ou criar flashcard.
+        Para conferir alguma alteração recente: <a href={lei.fonte.url} target="_blank" rel="noreferrer" className="font-medium text-blue-800 underline dark:text-blue-300">{lei.fonte.nome} ↗</a>
+      </p>
 
       <div className="flex gap-1 overflow-x-auto">
         {[{ id: 'todos', rotulo: 'Todos' } as const, ...STATUS].map((s) => (
@@ -54,10 +56,16 @@ export default function LeiDetalhe() {
           </button>
         ))}
       </div>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" className="h-5 w-5" checked={soCairam} onChange={(e) => setSoCairam(e.target.checked)} />
-        Só artigos que já caíram (2023/2024)
-      </label>
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="h-5 w-5" checked={verTexto} onChange={(e) => mudarVerTexto(e.target.checked)} />
+          Mostrar o texto dos artigos
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="h-5 w-5" checked={soCairam} onChange={(e) => setSoCairam(e.target.checked)} />
+          Só artigos que já caíram (2023/2024)
+        </label>
+      </div>
 
       {topicos.map((t) => {
         const ds = [...dispositivosDoTopico(t), ...extras.filter((e) => e.topico === t.id)];
@@ -84,7 +92,7 @@ export default function LeiDetalhe() {
               {(aberto || soCairam) && (<div className="mt-3">
               {visiveis.length ? (
                 <ul className="space-y-2">
-                  {visiveis.map((d) => <ArtigoItem key={d.id} d={d} sigla={lei.sigla} materia={lei.materia} abertoInicial={alvo === t.id && ds.length <= 3} />)}
+                  {visiveis.map((d) => <ArtigoItem key={d.id} d={d} sigla={lei.sigla} materia={lei.materia} abertoInicial={false} texto={verTexto ? textos?.[d.id] : undefined} carregando={verTexto && !textos} incluido={textos?.[d.id]} />)}
                 </ul>
               ) : (
                 <p className="text-sm text-slate-500">Nenhum artigo com esse filtro.</p>
@@ -99,7 +107,10 @@ export default function LeiDetalhe() {
   );
 }
 
-function ArtigoItem({ d, sigla, materia, abertoInicial }: { d: Dispositivo; sigla: string; materia: string; abertoInicial: boolean }) {
+function ArtigoItem({ d, sigla, materia, abertoInicial, texto: oficial, carregando, incluido }: {
+  d: Dispositivo; sigla: string; materia: string; abertoInicial: boolean;
+  texto?: TextoArtigo; carregando?: boolean; incluido?: TextoArtigo;
+}) {
   const estado = useStore((s) => s.artigos[d.id]);
   const definirStatus = useStore((s) => s.definirStatusArtigo);
   const definirTexto = useStore((s) => s.definirTextoArtigo);
@@ -112,8 +123,9 @@ function ArtigoItem({ d, sigla, materia, abertoInicial }: { d: Dispositivo; sigl
   const atual = STATUS.find((s) => s.id === status)!;
 
   const criarCartao = () => {
-    if (!texto.trim()) return setAviso('Cole o texto oficial antes de criar o flashcard.');
-    const ok = adicionarFlashcard({ frente: `${sigla} – ${d.rotulo}: o que diz o dispositivo?`, verso: texto.trim(), origem: 'artigo', ref: d.id, materia });
+    const verso = texto.trim() || (incluido ? textoCorrido(incluido) : '');
+    if (!verso) return setAviso('Este artigo ainda não tem texto. Cole o texto oficial antes de criar o flashcard.');
+    const ok = adicionarFlashcard({ frente: `${sigla} – ${d.rotulo}: o que diz o dispositivo?`, verso, origem: 'artigo', ref: d.id, materia });
     setAviso(ok ? 'Flashcard criado (aba Revisão).' : 'Já existe um flashcard deste artigo.');
   };
 
@@ -122,11 +134,20 @@ function ArtigoItem({ d, sigla, materia, abertoInicial }: { d: Dispositivo; sigl
       <button className="flex min-h-[48px] w-full items-center justify-between gap-2 px-3 text-left" onClick={() => setAberto(!aberto)}>
         <span className="font-medium">
           {d.rotulo} {d.extra && <span className="text-xs font-normal text-slate-500">(adicionado por você)</span>}
-          {estado?.texto?.trim() && <span className="ml-1 text-xs text-emerald-600" title="texto oficial colado">●</span>}
+          {estado?.texto?.trim() && <span className="ml-1 text-xs text-emerald-600" title="você tem anotações neste artigo">✎</span>}
           {' '}<SeloCaiu id={d.id} />
         </span>
         <span className={cx('rounded-full px-2 py-0.5 text-xs', atual.cls)}>{atual.rotulo}</span>
       </button>
+      {oficial && (
+        <div className="border-t border-slate-100 px-3 pb-3 pt-2 dark:border-slate-800">
+          <TextoLei a={oficial} />
+          {status === 'nao_lido' && !aberto && (
+            <button className="mt-2 min-h-[36px] rounded-lg bg-slate-100 px-3 text-sm font-medium dark:bg-slate-800" onClick={() => definirStatus(d.id, 'lido')}>✓ Marcar como lido</button>
+          )}
+        </div>
+      )}
+      {carregando && <p className="px-3 pb-2 text-xs text-slate-500">Carregando o texto…</p>}
       {aberto && (
         <div className="space-y-3 border-t border-slate-200 p-3 dark:border-slate-800">
           <div className="grid grid-cols-4 gap-1">
@@ -140,7 +161,7 @@ function ArtigoItem({ d, sigla, materia, abertoInicial }: { d: Dispositivo; sigl
           <textarea
             className={cx(campo, 'texto-pre text-sm')}
             rows={texto ? 6 : 3}
-            placeholder={`Cole aqui o texto oficial do ${d.rotulo} (${sigla})`}
+            placeholder={`Suas anotações sobre o ${d.rotulo} (${sigla}): macetes, pegadinhas, o que mudou…`}
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             onBlur={() => texto !== (estado?.texto ?? '') && definirTexto(d.id, texto)}

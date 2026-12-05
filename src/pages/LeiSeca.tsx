@@ -13,7 +13,7 @@ export default function LeiSeca() {
 
   return (
     <div>
-      <Titulo sub={`Só os artigos cobrados no edital (legislação vigente até ${edital.concurso.legislacaoVigenteAte}). Cole o texto oficial de cada um: ele vira base para questões e flashcards.`}>
+      <Titulo sub={`Só os artigos cobrados no edital (legislação vigente até ${edital.concurso.legislacaoVigenteAte}). O texto de cada artigo já vem incluído.`}>
         Lei seca
       </Titulo>
       <Cartao className="mb-4" titulo="Mapa de incidência (2023 + 2024)" acao={
@@ -42,7 +42,7 @@ export default function LeiSeca() {
                   <span className="shrink-0 text-xs text-slate-500">{lidos}/{ds.length}</span>
                 </div>
                 <p className="mt-1 text-xs text-slate-500">
-                  Dominados: {st('dominado')} · Revisados: {st('revisado')} · Texto colado: {comTexto}
+                  Dominados: {st('dominado')} · Revisados: {st('revisado')}{comTexto > 0 && ` · Anotados: ${comTexto}`}
                   {cairam > 0 && <> · <span className="font-semibold text-orange-700 dark:text-orange-300">{cairam} já caíram</span></>}
                 </p>
               </Link>
