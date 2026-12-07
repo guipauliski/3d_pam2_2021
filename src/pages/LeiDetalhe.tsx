@@ -27,13 +27,17 @@ export default function LeiDetalhe() {
   const [abertos, setAbertos] = useState<Set<string>>(() => new Set(alvo ? [alvo] : []));
   const alternar = (id: string) => setAbertos((a) => { const n = new Set(a); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const temTexto = Boolean(textos);
+  // Vindo do cronograma (?topico=…): mostra só o trecho da sessão; "Ver a lei inteira" libera o resto.
+  const [soTopico, setSoTopico] = useState(Boolean(alvo));
   // Rola até o tópico pedido; de novo quando o texto chega (a página cresce acima dele).
   useEffect(() => {
-    if (alvo) document.getElementById(alvo)?.scrollIntoView({ block: 'start' });
-  }, [alvo, temTexto]);
+    if (alvo && !soTopico) document.getElementById(alvo)?.scrollIntoView({ block: 'start' });
+  }, [alvo, temTexto, soTopico]);
 
   if (!lei) return <Titulo voltar="/lei-seca">Lei não encontrada</Titulo>;
-  const topicos = edital.topicos.filter((t) => t.lei === lei.id);
+  const todosTopicos = edital.topicos.filter((t) => t.lei === lei.id);
+  const topicoAlvo = soTopico ? todosTopicos.find((t) => t.id === alvo) : undefined;
+  const topicos = topicoAlvo ? [topicoAlvo] : todosTopicos;
 
   return (
     <div className="space-y-4">
@@ -43,6 +47,13 @@ export default function LeiDetalhe() {
         O texto de cada artigo já está aqui, o mesmo da aba Lei Seca. Toque no artigo para marcar o status ou criar flashcard.
         Para conferir alguma alteração recente: <a href={lei.fonte.url} target="_blank" rel="noreferrer" className="font-medium text-blue-800 underline dark:text-blue-300">{lei.fonte.nome} ↗</a>
       </p>
+
+      {topicoAlvo && (
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-blue-50 p-3 text-sm dark:bg-blue-950/40">
+          <span>Mostrando só o trecho da sessão: <b>{resumoArtigos(topicoAlvo)}</b></span>
+          <button className="shrink-0 font-medium text-blue-800 dark:text-blue-300" onClick={() => setSoTopico(false)}>Ver a lei inteira</button>
+        </div>
+      )}
 
       <div className="flex gap-1 overflow-x-auto">
         {[{ id: 'todos', rotulo: 'Todos' } as const, ...STATUS].map((s) => (
