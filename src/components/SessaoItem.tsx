@@ -13,7 +13,7 @@ const ROTULO_TIPO: Record<Sessao['tipo'], string> = {
 
 function atalho(s: Sessao): { to: string; rotulo: string } | undefined {
   const t = s.topico ? topicoPorId[s.topico] : undefined;
-  if (s.tipo === 'lei_seca' && t?.lei) return { to: `/lei-seca/${t.lei}?topico=${t.id}`, rotulo: 'Abrir lei seca' };
+  if ((s.tipo === 'lei_seca' || s.tipo === 'revisao') && t?.lei) return { to: `/lei-seca/${t.lei}?topico=${t.id}`, rotulo: 'Abrir lei seca' };
   if (s.tipo === 'simulado') return { to: '/simulados', rotulo: 'Ir para simulados' };
   if (s.tipo === 'discursiva') return { to: '/discursiva', rotulo: 'Treinar discursiva' };
   if (s.tipo === 'flashcards') return { to: '/revisao', rotulo: 'Abrir revisão' };

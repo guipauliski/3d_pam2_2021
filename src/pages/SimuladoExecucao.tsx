@@ -33,7 +33,9 @@ export default function SimuladoExecucao() {
     navegar(`/simulados/resultado/${s.id}`, { replace: true });
   }, [questoes, finalizar, navegar]);
 
-  const restante = sim ? Math.max(0, sim.duracaoMaxSeg - Math.floor((agora - sim.inicio) / 1000)) : 0;
+  const decorrido = sim ? Math.floor((agora - sim.inicio) / 1000) : 0;
+  const restante = sim ? Math.max(0, sim.duracaoMaxSeg - decorrido) : 0;
+  const horaDiscursiva = sim?.marcoDiscursivaSeg !== undefined && decorrido >= sim.marcoDiscursivaSeg;
 
   useEffect(() => {
     const t = setInterval(() => setAgora(Date.now()), 1000);
@@ -70,6 +72,14 @@ export default function SimuladoExecucao() {
         <p className={cx('font-mono text-xl font-bold tabular-nums', restante < 600 && 'text-red-600')}>⏱ {formatarDuracao(restante)}</p>
         <button className="rounded-lg bg-slate-200 px-3 py-2 text-sm dark:bg-slate-800" onClick={() => setVerGrade(!verGrade)}>Grade</button>
       </div>
+
+      {sim.marcoDiscursivaSeg !== undefined && (
+        <p className={cx('rounded-xl p-2 text-center text-sm', horaDiscursiva ? 'bg-amber-100 font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100' : 'text-slate-500')}>
+          {horaDiscursiva
+            ? `⏰ Passou de ${formatarDuracao(sim.marcoDiscursivaSeg)}: hora de passar para a discursiva (marque o que faltar e finalize).`
+            : `Objetiva até ${formatarDuracao(sim.marcoDiscursivaSeg)} · o resto do tempo é da discursiva.`}
+        </p>
+      )}
 
       {verGrade && (
         <Cartao>

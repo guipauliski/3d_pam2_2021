@@ -4,7 +4,8 @@ import { CabecalhoQuestao, Explicacao } from '../components/QuestaoCard';
 import { Cartao, Titulo, cx } from '../components/ui';
 import { formatarData, formatarDuracao } from '../lib/datas';
 import { edital } from '../lib/edital';
-import { minimoAcertos } from '../lib/simulado';
+import { MATERIAS_RAIOX, materiaRaioX } from '../lib/incidencia';
+import { ORDEM_BLOCO_II, desempate, minimoAcertos } from '../lib/simulado';
 import { useBanco, useStore } from '../store/store';
 
 export default function SimuladoResultado() {
@@ -16,6 +17,11 @@ export default function SimuladoResultado() {
 
   if (!r) return <Titulo voltar="/simulados">Simulado não encontrado</Titulo>;
   const mapa = new Map(banco.map((q) => [q.id, q]));
+  const dp = desempate(r.porGrupo);
+  const porMateria = ORDEM_BLOCO_II.map((m) => {
+    const qs = r.questoes.map((id) => mapa.get(id)).filter((q) => q && (materiaRaioX[q.materia] ?? q.materia) === m);
+    return { m, total: qs.length, acertos: qs.filter((q) => r.respostas[q!.id] === q!.gabarito).length };
+  }).filter((x) => x.total > 0);
 
   return (
     <div className="space-y-4">
@@ -48,6 +54,29 @@ export default function SimuladoResultado() {
           </tbody>
         </table>
       </Cartao>
+
+      {(dp.blocoII || dp.portugues) && (
+        <Cartao titulo="Critérios de desempate">
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            {dp.blocoII && <li>Acertos em Conhecimentos Específicos (Bloco II): <b>{dp.blocoII.acertos}/{dp.blocoII.total}</b></li>}
+            {dp.portugues && <li>Acertos em Língua Portuguesa: <b>{dp.portugues.acertos}/{dp.portugues.total}</b></li>}
+          </ol>
+          <p className="mt-2 text-xs text-slate-500">Na sua CJ só 8 discursivas são corrigidas: a classificação na objetiva (e esses desempates) decide.</p>
+        </Cartao>
+      )}
+
+      {porMateria.length > 0 && (
+        <Cartao titulo="Bloco II por matéria">
+          <ul className="space-y-1 text-sm">
+            {porMateria.map((x) => (
+              <li key={x.m} className="flex justify-between">
+                <span>{MATERIAS_RAIOX.find((m) => m.id === x.m)!.nome}</span>
+                <b className={x.acertos / x.total < 0.5 ? 'text-red-600' : ''}>{x.acertos}/{x.total}</b>
+              </li>
+            ))}
+          </ul>
+        </Cartao>
+      )}
 
       <Cartao titulo="Correção questão a questão" acao={
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5" checked={soErradas} onChange={(e) => setSoErradas(e.target.checked)} />Só erradas</label>
