@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { leiPorId, nomeMateria, rotuloArtigo, todosDispositivos, topicoPorId } from '../lib/edital';
 import { LETRAS, type Letra, type Questao } from '../lib/types';
+import { TutorExpansivel } from './TutorIA';
 import { Botao, Selo, cx } from './ui';
 
 const dispMap = new Map(todosDispositivos.map((d) => [d.id, d]));
@@ -25,6 +26,17 @@ export function CabecalhoQuestao({ q }: { q: Questao }) {
       {q.dificuldade && <Selo>{{ facil: 'fácil', media: 'média', dificil: 'difícil' }[q.dificuldade]}</Selo>}
     </div>
   );
+}
+
+function contextoQuestao(q: Questao, marcada?: Letra): string {
+  return [
+    `Questão (${nomeMateria(q.materia)}${q.topico && topicoPorId[q.topico] ? ` – ${topicoPorId[q.topico].nome}` : ''}):`,
+    q.enunciado,
+    ...LETRAS.map((l) => `${l}) ${q.alternativas[l]}`),
+    `Gabarito: ${q.gabarito}. O aluno marcou: ${marcada ?? 'em branco'}.`,
+    q.explicacao_conceito && `Conceito: ${q.explicacao_conceito}`,
+    ...LETRAS.map((l) => q.fundamento_por_alternativa?.[l]?.texto_legal ? `Fundamento ${l}: ${q.fundamento_por_alternativa[l].texto_legal}` : '')
+  ].filter(Boolean).join('\n');
 }
 
 /** Explicação completa – mostrada SEMPRE após a resposta, acertando ou errando. */
@@ -81,7 +93,11 @@ export function Explicacao({ q, marcada }: { q: Questao; marcada?: Letra }) {
       {q.dispositivos && q.dispositivos.length > 0 && (
         <p className="text-sm text-slate-600 dark:text-slate-400">Dispositivos: {q.dispositivos.map(rotuloDispositivo).join(' · ')}</p>
       )}
-      {(q.exemplo || /exemplo|estilo/i.test(q.origem)) && (
+      <TutorExpansivel
+        contexto={contextoQuestao(q, marcada)}
+        sugestoes={marcada && marcada !== q.gabarito ? [`Por que a ${marcada} está errada?`, 'Explique de outro jeito, com um exemplo', 'Me dê uma questão parecida para treinar'] : ['Explique de outro jeito, com um exemplo', 'Me dê uma questão parecida para treinar']}
+      />
+      {(q.exemplo || /exemplo|estilo|IA/.test(q.origem)) && (
         <p className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
           Questão autoral ({q.origem}). Confira os trechos de lei com o texto oficial colado na aba Lei seca.
         </p>

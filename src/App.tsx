@@ -15,6 +15,8 @@ import Revisao from './pages/Revisao';
 import SimuladoExecucao from './pages/SimuladoExecucao';
 import SimuladoResultado from './pages/SimuladoResultado';
 import Simulados from './pages/Simulados';
+import Trilha from './pages/Trilha';
+import Tutor from './pages/Tutor';
 import { useStore } from './store/store';
 
 export default function App() {
@@ -47,6 +49,8 @@ export default function App() {
         <Route path="/discursiva" element={<Discursiva />} />
         <Route path="/revisao" element={<Revisao />} />
         <Route path="/atualidades" element={<Atualidades />} />
+        <Route path="/trilha" element={<Trilha />} />
+        <Route path="/tutor" element={<Tutor />} />
         <Route path="/config" element={<Config />} />
         <Route path="/mais" element={<Mais />} />
         <Route path="*" element={<Painel />} />

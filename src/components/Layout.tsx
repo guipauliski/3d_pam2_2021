@@ -22,7 +22,7 @@ const ITENS = [
   { to: '/mais', rotulo: 'Mais', icone: 'M4 6h16M4 12h16M4 18h16' }
 ];
 
-const MAIS = ['/mais', '/simulados', '/discursiva', '/revisao', '/atualidades', '/config'];
+const MAIS = ['/mais', '/simulados', '/discursiva', '/revisao', '/atualidades', '/config', '/trilha', '/tutor'];
 
 export function Layout({ children }: { children: ReactNode }) {
   const loc = useLocation();

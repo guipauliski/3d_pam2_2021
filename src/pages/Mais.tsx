@@ -8,11 +8,13 @@ export default function Mais() {
   const cartoes = useStore((s) => vencidos(s.flashcards, hoje()).length);
   const andamento = useStore((s) => Boolean(s.simuladoAtual));
   const itens = [
+    { to: '/trilha', t: 'Trilha de domínio', d: 'Quanto você domina cada tópico e o próximo passo', e: '🧭' },
+    { to: '/tutor', t: 'Tutor IA', d: 'Tire dúvidas, gere questões e exporte para o DeepTutor', e: '🤖' },
     { to: '/simulados', t: 'Simulados', d: andamento ? 'Você tem um simulado em andamento' : 'Prova completa (70 q., 5 h) e minissimulados', e: '📝' },
     { to: '/discursiva', t: 'Discursiva', d: 'Temas, editor cronometrado e autoavaliação', e: '✍️' },
     { to: '/revisao', t: 'Revisão', d: `${cartoes} flashcard(s) para hoje · caderno de erros · anotações`, e: '🔁' },
     { to: '/atualidades', t: 'Atualidades', d: 'Registre notícias e revise por flashcard', e: '📰' },
-    { to: '/config', t: 'Configurações', d: 'Tema, backup, importar questões e flashcards', e: '⚙️' }
+    { to: '/config', t: 'Configurações', d: 'Tema, backup, tutor IA, importar questões e flashcards', e: '⚙️' }
   ];
   return (
     <div>

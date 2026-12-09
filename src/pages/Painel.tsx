@@ -4,9 +4,11 @@ import { SessaoItem } from '../components/SessaoItem';
 import { Barra, Botao, COR_FUNDO, Cartao, LinkBotao, Selo, pct } from '../components/ui';
 import { calcularSequencia, diferencaDias, formatarData, hoje } from '../lib/datas';
 import { edital, materiaPorId } from '../lib/edital';
+import { ROTULO_ACAO, linkDaAcao, proximosPassos } from '../lib/dominio';
 import { alertasEliminatorios, progressoPorBloco, progressoPorMateria, somar } from '../lib/progresso';
 import { vencidos } from '../lib/sm2';
 import { useStore } from '../store/store';
+import { useTrilha } from './Trilha';
 
 export default function Painel() {
   const plano = useStore((s) => s.plano);
@@ -17,6 +19,7 @@ export default function Painel() {
   const diasEstudados = useStore((s) => s.diasEstudados);
   const marcarDia = useStore((s) => s.marcarDia);
   const [verMaterias, setVerMaterias] = useState(false);
+  const passo = proximosPassos(useTrilha(), 1)[0];
 
   const h = hoje();
   const prova = edital.concurso.dataProva;
@@ -94,6 +97,14 @@ export default function Painel() {
           </p>
         )}
       </Cartao>
+
+      {passo && (
+        <Link to={linkDaAcao(passo, plano)} className="block rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/30">
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">🧭 Próximo passo na trilha</p>
+          <p className="mt-1 font-semibold leading-snug">{passo.topico.nome}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{materiaPorId[passo.topico.materia]?.nome} · domínio {passo.pontuacao}/100 · {ROTULO_ACAO[passo.acao]} →</p>
+        </Link>
+      )}
 
       <div className="grid grid-cols-2 gap-3">
         <Link to="/revisao" className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">

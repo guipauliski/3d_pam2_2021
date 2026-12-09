@@ -15,6 +15,8 @@ Tudo fica salvo **no próprio aparelho**: não há servidor nem login.
 | **Discursiva** | 10 temas, editor com contador de linhas e palavras, cronômetro, autoavaliação pelos 8 critérios do edital, nota estimada de 0 a 40 (meta ≥ 24) e checklist das causas de nota zero |
 | **Revisão** | Flashcards com repetição espaçada (SM-2), caderno de erros automático e todas as anotações |
 | **Atualidades** | Registro de notícias (data, tema, resumo, fonte, tags), com flashcard opcional |
+| **Trilha de domínio** | Nota de 0 a 100 por tópico do edital (teoria no cronograma, lei seca e acerto nas questões), nível de cada tópico e os 5 próximos passos, com link direto para a tela certa. Funciona sem internet e sem IA |
+| **Tutor IA** (opcional) | Conversa com um tutor (Claude) que cita a lei, explica questões ("por que a C está errada?") e gera questões estilo VUNESP a partir do texto oficial que você colou. Também exporta seu material em Markdown para o [DeepTutor](docs/DEEPTUTOR.md) |
 | **Configurações** | Tema claro, escuro ou do sistema, backup (exportar e restaurar), importação de questões e flashcards (JSON ou CSV) e nova geração do cronograma |
 
 ## Como rodar
@@ -24,7 +26,7 @@ Requer Node.js 20 ou superior.
 ```bash
 npm install
 npm run dev        # abre em http://localhost:5173
-npm test           # testes (cronograma, nota/eliminação, SM-2, importação)
+npm test           # testes (cronograma, nota/eliminação, SM-2, importação, trilha, tutor)
 npm run build      # gera a versão final em dist/
 npm run preview    # serve a versão final localmente
 ```
@@ -42,6 +44,17 @@ O build é estático (pasta `dist/`) e usa caminhos relativos e rotas com `#`, e
 ### Instalar no celular
 
 Abra o endereço publicado no Chrome (Android) e use o menu ⋮ → **Instalar app** (ou "Adicionar à tela inicial"). No iPhone, use o Safari: Compartilhar → **Adicionar à Tela de Início**. Depois de aberto uma vez, o app funciona offline.
+
+## Tutor IA (opcional)
+
+Sem chave, a plataforma funciona como antes. Para ligar o tutor:
+
+1. Crie uma chave da API em platform.claude.com. O uso é cobrado na conta da API, à parte da assinatura do Claude.
+2. No app, vá em *Mais → Configurações → Tutor IA*, cole a chave e toque em *Salvar e testar*.
+
+A chave fica só no aparelho (`localStorage`), **não** entra no backup e é enviada apenas para a API da Anthropic, direto do navegador, porque não há servidor. Por isso, não ative o tutor em aparelho compartilhado. Depois de ativado, o tutor aparece em *Mais → Tutor IA*, depois de responder cada questão e em cada tópico da *Lei seca*, onde também há o botão **Gerar questões com IA**. As questões geradas vão para o banco com a origem "gerada por IA – conferir com a lei seca".
+
+Para usar o DeepTutor (tutor de código aberto que roda no computador), veja [docs/DEEPTUTOR.md](docs/DEEPTUTOR.md).
 
 ## Backup (importante)
 
