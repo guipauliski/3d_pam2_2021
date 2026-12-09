@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { GerarQuestoesIA } from '../components/GerarQuestoesIA';
+import { TutorExpansivel } from '../components/TutorIA';
 import { Botao, Cartao, Selo, Titulo, campo, cx } from '../components/ui';
-import { dispositivosDoTopico, edital, leiPorId, resumoArtigos } from '../lib/edital';
+import { dispositivosDoTopico, edital, leiPorId, resumoArtigos, topicoPorId } from '../lib/edital';
 import type { Dispositivo, StatusArtigo } from '../lib/types';
 import { useStore } from '../store/store';
 
@@ -148,9 +150,23 @@ function RodapeTopico({ topico, lei }: { topico: string; lei: string }) {
   const [texto, setTexto] = useState(nota);
   const [novo, setNovo] = useState('');
   const [aberto, setAberto] = useState(Boolean(nota));
+  const artigos = useStore((s) => s.artigos);
+  const extras = useStore((s) => s.extras);
+  const t = topicoPorId[topico];
+  const sigla = leiPorId[lei]?.sigla ?? lei;
+  const contextoTopico = [
+    `Tópico: ${t?.nome ?? topico} (${t ? resumoArtigos(t) : sigla}).`,
+    nota && `Anotações do aluno: ${nota}`,
+    ...(t ? [...dispositivosDoTopico(t), ...extras.filter((e) => e.topico === topico)] : [])
+      .filter((d) => artigos[d.id]?.texto?.trim())
+      .map((d) => `${sigla}, ${d.rotulo} (texto oficial colado pelo aluno):\n${artigos[d.id]!.texto!.trim()}`)
+  ].filter(Boolean).join('\n\n');
 
   return (
     <div className="mt-3 space-y-2 border-t border-slate-200 pt-3 text-sm dark:border-slate-800">
+      <TutorExpansivel rotulo="💬 Tirar dúvida deste tópico com a IA" contexto={contextoTopico}
+        sugestoes={['Resuma os pontos mais cobrados', 'Quais as pegadinhas da VUNESP aqui?', 'Faça um quadro comparativo dos prazos']} />
+      <GerarQuestoesIA topico={topico} />
       <div className="flex flex-wrap gap-x-4 gap-y-1">
         <Link to={`/questoes?topico=${topico}`} className="font-medium text-blue-800 dark:text-blue-300">Questões deste tópico →</Link>
         <button className="text-slate-600 dark:text-slate-400" onClick={() => setAberto(!aberto)}>{aberto ? 'Fechar anotações' : 'Anotações do tópico'}</button>

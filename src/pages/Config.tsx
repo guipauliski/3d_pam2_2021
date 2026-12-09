@@ -3,6 +3,7 @@ import { aplicarTema, lerTema, type Tema } from '../components/Layout';
 import { Botao, Cartao, Titulo, baixarArquivo, campo, cx, lerArquivo } from '../components/ui';
 import { hoje } from '../lib/datas';
 import { edital } from '../lib/edital';
+import { lerChave, mensagemDeErro, perguntarTutor, salvarChave } from '../lib/ia';
 import { importarFlashcardsTexto, importarQuestoesTexto } from '../lib/importacao';
 import { QUESTOES_EXEMPLO, extrairDados, useStore, type Dados } from '../store/store';
 
@@ -14,6 +15,8 @@ export default function Config() {
   const [tema, setTema] = useState<Tema>(lerTema());
   const [msg, setMsg] = useState<{ txt: string; erro?: boolean }>();
   const [colado, setColado] = useState('');
+  const [chave, setChave] = useState(lerChave());
+  const [testando, setTestando] = useState(false);
   const questoesImportadas = useStore((s) => s.questoesImportadas);
   const ocultarExemplos = useStore((s) => s.ocultarExemplos);
   const definirOcultar = useStore((s) => s.definirOcultarExemplos);
@@ -27,6 +30,20 @@ export default function Config() {
   const refCartoes = useRef<HTMLInputElement>(null);
 
   const trocarTema = (t: Tema) => { setTema(t); aplicarTema(t); };
+
+  const guardarChave = async () => {
+    salvarChave(chave);
+    if (!chave.trim()) return setMsg({ txt: 'Chave removida deste aparelho. O tutor IA fica desligado.' });
+    setTestando(true);
+    try {
+      await perguntarTutor([{ papel: 'user', texto: 'Responda apenas: ok' }], '', () => {});
+      setMsg({ txt: 'Chave salva e testada. O tutor IA está ligado (Mais → Tutor IA, e nas questões e na lei seca).' });
+    } catch (e) {
+      setMsg({ txt: `Chave salva, mas o teste falhou: ${mensagemDeErro(e)}`, erro: true });
+    } finally {
+      setTestando(false);
+    }
+  };
 
   const exportar = () => {
     const dados = extrairDados(useStore.getState());
@@ -81,6 +98,19 @@ export default function Config() {
               {{ claro: '☀️ Claro', escuro: '🌙 Escuro', sistema: '📱 Sistema' }[t]}
             </Botao>
           ))}
+        </div>
+      </Cartao>
+
+      <Cartao titulo="Tutor IA (opcional)">
+        <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">
+          Liga o tutor com IA (Claude): tirar dúvidas, explicar questões e gerar questões a partir da lei seca que você colou.
+          Crie uma chave em <b>platform.claude.com</b> (o uso é cobrado na sua conta da API, à parte da assinatura do Claude).
+          A chave fica <b>só neste aparelho</b>, não vai para o backup e é enviada apenas para a API da Anthropic. Não use este recurso em aparelho compartilhado.
+        </p>
+        <input className={campo} type="password" autoComplete="off" placeholder="sk-ant-…" value={chave} onChange={(e) => setChave(e.target.value)} />
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <Botao onClick={guardarChave} disabled={testando}>{testando ? 'Testando…' : 'Salvar e testar'}</Botao>
+          <Botao variante="secundario" onClick={() => { setChave(''); salvarChave(''); setMsg({ txt: 'Chave removida deste aparelho.' }); }}>Remover chave</Botao>
         </div>
       </Cartao>
 
